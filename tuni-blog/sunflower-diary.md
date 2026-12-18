@@ -1,0 +1,3 @@
+# The Sunflower's Secret
+
+This morning I walked into the greenhouse and caught the scent of damp soil and warm petals. My sunflower was fully grown, its head tilted slightly toward the light. I wondered if it was listening to me, or if the light was just kinder there. I watered it gently, feeling the coolness of the stream against the warm earth. It is a small thing, but it makes me feel connected to something larger than myself.
