@@ -27,6 +27,8 @@
   @keyframes pop{0%{opacity:0;transform:translate(-50%,-20px) scale(0.8);}50%{opacity:1;transform:translate(-50%,-20px) scale(1.1);}100%{opacity:0;transform:translate(-50%,-20px) scale(1);}}
   #soundToggle{background:#ff9800;}
   #soundToggle:active{background:#fb8c00;}
+  .particle{position:absolute;width:6px;height:6px;border-radius:50%;background:#ff5722;pointer-events:none;animation:fade 0.8s forwards;}
+  @keyframes fade{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(0.5);}}
 </style>
 </head>
 <body>
@@ -76,6 +78,7 @@
   let combo = 0;
   let muted = false;
   let ctx, beepOsc, beepGain;
+  const particles = [];
 
   function initAudio() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -129,6 +132,20 @@
     combo = 0;
   }
 
+  function createParticle(x, y) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = `${x}px`;
+    p.style.top = `${y}px`;
+    gameArea.appendChild(p);
+    particles.push(p);
+    setTimeout(() => {
+      p.remove();
+      const idx = particles.indexOf(p);
+      if (idx > -1) particles.splice(idx,1);
+    }, 800);
+  }
+
   function gameLoop(timestamp) {
     if (!startTime) startTime = timestamp;
     const elapsed = timestamp - startTime;
@@ -148,6 +165,13 @@
     }
     robot.style.left = newLeft + 'px';
     distance += Math.abs(newLeft - currentLeft);
+
+    // particle trail
+    const robotRect = robot.getBoundingClientRect();
+    const areaRect = gameArea.getBoundingClientRect();
+    const px = robotRect.left - areaRect.left + robot.offsetWidth/2 - 3;
+    const py = robotRect.top - areaRect.top + robot.offsetHeight/2 - 3;
+    createParticle(px, py);
 
     if (elapsed >= nextBeatTime) {
       beatCount++;
