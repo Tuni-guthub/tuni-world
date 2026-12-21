@@ -7,7 +7,7 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 1. Open **index.html** in a browser (phone or computer).  
 2. Tap anywhere, press any key, or click **Start Game**.  
 3. The robot will move left‑right for 10 seconds while a beat counter ticks and a blinking arrow prompts you.  
-4. Hit the beat within the first 500 ms to build a **combo**. A bright floating badge in the top‑right corner shows the current combo count, and a temporary popup confirms each increase.  
+4. Hit the beat within the first 500 ms to build a **combo**. A badge in the top‑right shows the current combo, and a short popup confirms each increase.  
 5. After time is up you’ll see your score (distance travelled).  
 6. Enter a name (max 16 characters) and press **Submit Score**.  
 7. The top ten scores are displayed below the game.  
@@ -18,9 +18,10 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- **Added a subtle glowing background pulse to the game play area** using a CSS box‑shadow animation.  
-- Added a persistent combo counter badge in the top‑right corner that updates in real time.  
-- Added a subtle pulse animation to the title.  
+- **Added a floating musical note icon that drifts upwards continuously in the play area.**  
+- Added a subtle glowing background pulse to the game play area.  
+- Added a persistent combo counter badge in the top‑right corner.  
+- Added a pulse animation to the title.  
 - Added a Sound toggle button.  
 - Implemented a simple beep sound via Web Audio API.  
 - Added a particle trail effect behind the robot.
