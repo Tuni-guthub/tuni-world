@@ -18,7 +18,7 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- **Added a simple score flash effect**: the background briefly flashes bright colors on each successful note hit.  
+- **Added a subtle glowing background pulse to the game play area** using a CSS box‑shadow animation.  
 - Added a persistent combo counter badge in the top‑right corner that updates in real time.  
 - Added a subtle pulse animation to the title.  
 - Added a Sound toggle button.  
