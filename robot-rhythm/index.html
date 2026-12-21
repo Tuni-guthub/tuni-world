@@ -135,6 +135,7 @@
     updateComboBadge();
     showComboPopup(combo);
     playBeep();
+    flash(); // score flash effect
   }
 
   function registerMiss() {
@@ -176,7 +177,6 @@
     robot.style.left = newLeft + 'px';
     distance += Math.abs(newLeft - currentLeft);
 
-    // particle trail
     const robotRect = robot.getBoundingClientRect();
     const areaRect = gameArea.getBoundingClientRect();
     const px = robotRect.left - areaRect.left + robot.offsetWidth/2 - 3;
