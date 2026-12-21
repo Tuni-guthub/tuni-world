@@ -14,13 +14,14 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 8. Use the **Sound** button to mute or unmute the in‑game beep.
 
 ## Project structure
-- **index.html** – all HTML, CSS and JavaScript in one file.
+- **index.html** – all HTML, CSS and JavaScript in one file.  
 - **README.md** – this documentation.
 
 ## Changes
-- **Added a subtle pulse animation to the title text on the menu screen.**  
+- Added a subtle pulse animation to the title text on the menu screen.  
 - Added a **Sound** toggle button on the title screen.  
 - Implemented a simple beep sound using the Web Audio API that can be muted/unmuted.  
+- Added a particle trail effect that follows the robot as it moves, giving a lively visual cue.  
 - Minor UI polish for the new button.  
 
 Enjoy the rhythm!  
