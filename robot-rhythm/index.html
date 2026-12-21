@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#f0f8ff;color:#333;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 0.1s;}
+  h1#title{font-size:2.5rem;margin:0.5rem;color:#0097a7;animation:pulse 2s infinite;}
+  @keyframes pulse{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:0.8;}100%{transform:scale(1);opacity:1;}}
   #beatCounter{font-size:1.5rem;margin:0.5rem;color:#d32f2f;}
   #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#e0f7fa;overflow:hidden;border:2px solid #0097a7;border-radius:8px;}
   #robot{position:absolute;bottom:10px;left:0;width:60px;height:60px;background:#ffeb3b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;user-select:none;}
@@ -29,6 +31,7 @@
 </head>
 <body>
 
+<h1 id="title">Robot Rhythm</h1>
 <p id="beatCounter">Beat: 0</p>
 
 <div id="gameArea">
