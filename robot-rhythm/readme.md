@@ -18,7 +18,8 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- **Added a floating musical note icon that drifts upwards continuously in the play area.**  
+- **Added a hit burst particle effect** that explodes bright particles when a note is successfully tapped.  
+- Added a floating musical note icon that drifts upwards continuously in the play area.  
 - Added a subtle glowing background pulse to the game play area.  
 - Added a persistent combo counter badge in the top‑right corner.  
 - Added a pulse animation to the title.  
