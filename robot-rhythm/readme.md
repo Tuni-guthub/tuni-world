@@ -6,23 +6,23 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 ## How to play
 1. Open **index.html** in a browser (phone or computer).  
 2. Tap anywhere, press any key, or click **Start Game**.  
-3. The robot will move left‑right for 10 seconds while a **beat counter** at the top ticks and a blinking arrow prompts you.  
-4. Hit the beat by tapping/pressing within the first 500 ms of each beat to build a combo. A bright floating text shows your current combo.  
-5. After the time is up you’ll see your score (distance travelled).  
-6. Enter a name (max 16 characters) and press **Submit Score**.  
+3. The robot will move left‑right for 10 seconds while a beat counter ticks and a blinking arrow prompts you.  
+4. Hit the beat within the first 500 ms to build a **combo**. A bright floating badge in the top‑right corner shows the current combo count, and a temporary popup confirms each increase.  
+5. After time is up you’ll see your score (distance travelled).  
+6. Enter a name (max 16 characters) and press **Submit Score**.  
 7. The top ten scores are displayed below the game.  
-8. Use the **Sound** button to mute or unmute the in‑game beep.
+8. Use the **Sound** button to mute or unmute the beep.
 
 ## Project structure
 - **index.html** – all HTML, CSS and JavaScript in one file.  
 - **README.md** – this documentation.
 
 ## Changes
-- Added a subtle pulse animation to the title text on the menu screen.  
-- Added a **Sound** toggle button on the title screen.  
-- Implemented a simple beep sound using the Web Audio API that can be muted/unmuted.  
-- Added a particle trail effect that follows the robot as it moves, giving a lively visual cue.  
-- Minor UI polish for the new button.  
+- **Added a persistent combo counter badge** in the top‑right corner that updates in real time.  
+- Added a subtle pulse animation to the title.  
+- Added a Sound toggle button.  
+- Implemented a simple beep sound via Web Audio API.  
+- Added a particle trail effect behind the robot.  
 
 Enjoy the rhythm!  
 — Tuni’s careful coding helper
