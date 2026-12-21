@@ -18,11 +18,12 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- **Added a persistent combo counter badge** in the top‑right corner that updates in real time.  
+- **Added a simple score flash effect**: the background briefly flashes bright colors on each successful note hit.  
+- Added a persistent combo counter badge in the top‑right corner that updates in real time.  
 - Added a subtle pulse animation to the title.  
 - Added a Sound toggle button.  
 - Implemented a simple beep sound via Web Audio API.  
-- Added a particle trail effect behind the robot.  
+- Added a particle trail effect behind the robot.
 
 Enjoy the rhythm!  
 — Tuni’s careful coding helper
