@@ -21,6 +21,8 @@
   #nameInput{margin-top:0.5rem;padding:0.3rem;font-size:1rem;width:80%;max-width:200px;}
   #submitScore{margin-top:0.5rem;padding:0.4rem 0.8rem;font-size:1rem;background:#4caf50;color:#fff;border:none;border-radius:4px;cursor:pointer;}
   #submitScore:active{background:#388e3c;}
+  .comboPopup{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);color:#000;font-weight:bold;padding:4px 8px;border-radius:4px;pointer-events:none;animation:pop 0.6s forwards;}
+  @keyframes pop{0%{opacity:0;transform:translate(-50%,-20px) scale(0.8);}50%{opacity:1;transform:translate(-50%,-20px) scale(1.1);}100%{opacity:0;transform:translate(-50%,-20px) scale(1);}}
 </style>
 </head>
 <body>
@@ -55,6 +57,7 @@
 
   const GAME_TIME = 10000; // 10 seconds
   const BEAT_INTERVAL = 1000; // 1 second per beat
+  const HIT_WINDOW = 500; // ms after beat start where input counts as hit
   let startTime = null;
   let animationId = null;
   let direction = 1;
@@ -62,11 +65,14 @@
   let distance = 0;
   let beatCount = 0;
   let nextBeatTime = 0;
+  let beatStartTime = 0;
+  let combo = 0;
 
   function resetRobot() {
     robot.style.left = '0px';
     distance = 0;
     beatCount = 0;
+    combo = 0;
     beatCounter.textContent = 'Beat: 0';
     arrowPrompt.style.opacity = '0';
   }
@@ -75,6 +81,23 @@
     const colors = ['#ffeb3b','#ff5722','#4caf50','#2196f3','#9c27b0'];
     document.body.style.background = colors[Math.floor(Math.random()*colors.length)];
     setTimeout(() => { document.body.style.background = '#f0f8ff'; }, 100);
+  }
+
+  function showComboPopup(value) {
+    const popup = document.createElement('div');
+    popup.className = 'comboPopup';
+    popup.textContent = `Combo ${value}!`;
+    gameArea.appendChild(popup);
+    setTimeout(() => popup.remove(), 800);
+  }
+
+  function registerHit() {
+    combo++;
+    showComboPopup(combo);
+  }
+
+  function registerMiss() {
+    combo = 0;
   }
 
   function gameLoop(timestamp) {
@@ -103,6 +126,7 @@
       arrowPrompt.style.opacity = '1';
       setTimeout(() => arrowPrompt.style.opacity = '0', 500);
       flash();
+      beatStartTime = timestamp;
       nextBeatTime += BEAT_INTERVAL;
     }
 
@@ -129,7 +153,6 @@
     const finalScore = Math.round(distance);
     info.querySelector('p').textContent = `Game over! Your score: ${finalScore}`;
 
-    // ask for name
     const nameDiv = document.createElement('div');
     const input = document.createElement('input');
     input.id = 'nameInput';
@@ -150,7 +173,6 @@
       } else {
         showTop([]);
       }
-      // clean up name input UI
       nameDiv.remove();
     });
   }
@@ -170,13 +192,22 @@
     });
   }
 
+  function handleInput(e) {
+    if (!startBtn.disabled) {
+      startGame();
+      return;
+    }
+    const now = performance.now();
+    if (now - beatStartTime <= HIT_WINDOW) {
+      registerHit();
+    } else {
+      registerMiss();
+    }
+  }
+
   startBtn.addEventListener('click', startGame);
-  document.addEventListener('keydown', e => {
-    if (!startBtn.disabled) startGame();
-  });
-  document.addEventListener('touchstart', e => {
-    if (!startBtn.disabled) startGame();
-  }, {passive:true});
+  document.addEventListener('keydown', handleInput);
+  document.addEventListener('touchstart', handleInput, {passive:true});
 })();
 </script>
 
