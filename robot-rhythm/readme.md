@@ -6,7 +6,7 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 ## How to play
 1. Open **index.html** in a browser (phone or computer).  
 2. Tap anywhere, press any key, or click **Start Game**.  
-3. The robot will move left‑right for 10 seconds.  
+3. The robot will move left‑right for 10 seconds while a **beat counter** at the top ticks.  
 4. After the time is up you’ll see your score (distance travelled).  
 5. Enter a name (max 16 characters) to submit the score.  
 6. The top ten scores are displayed.
@@ -16,9 +16,9 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- **Added a simple game loop** that moves a robot sprite across the screen.
-- Shows instructions, handles start, end, scoring and high‑score submission.
-- Displays the top ten scores after the game ends.
+- **Added a simple beat counter** at the top of the screen that increments every second during gameplay.
+- Updated layout and CSS to accommodate the new counter.
+- Kept existing game logic, instructions, and high‑score handling intact.
 
 Enjoy the rhythm!  
 — Tuni’s careful coding helper
