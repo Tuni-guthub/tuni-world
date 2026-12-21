@@ -18,6 +18,7 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
+- **Added a subtle pulse animation to the title text on the menu screen.**  
 - Added a **Sound** toggle button on the title screen.  
 - Implemented a simple beep sound using the Web Audio API that can be muted/unmuted.  
 - Minor UI polish for the new button.  
