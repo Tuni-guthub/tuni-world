@@ -26,6 +26,7 @@
   #submitScore{margin-top:0.5rem;padding:0.4rem 0.8rem;font-size:1rem;background:#4caf50;color:#fff;border:none;border-radius:4px;cursor:pointer;}
   #submitScore:active{background:#388e3c;}
   .comboPopup{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);color:#000;font-weight:bold;padding:4px 8px;border-radius:4px;pointer-events:none;animation:pop 0.6s forwards;}
+  .bonusPopup{position:absolute;bottom:120px;left:50%;transform:translateX(-50%);background:rgba(255,215,0,0.9);color:#000;font-weight:bold;padding:4px 8px;border-radius:4px;pointer-events:none;animation:pop 0.8s forwards;}
   @keyframes pop{0%{opacity:0;transform:translate(-50%,-20px) scale(0.8);}50%{opacity:1;transform:translate(-50%,-20px) scale(1.1);}100%{opacity:0;transform:translate(-50%,-20px) scale(1);}}
   #soundToggle{background:#ff9800;}
   #soundToggle:active{background:#fb8c00;}
@@ -78,6 +79,7 @@
   const GAME_TIME = 10000;
   const BEAT_INTERVAL = 1000;
   const HIT_WINDOW = 500;
+  const BONUS_POINTS = 10; // points shown in popup
   let startTime = null;
   let animationId = null;
   let direction = 1;
@@ -134,6 +136,14 @@
     setTimeout(() => popup.remove(), 800);
   }
 
+  function showBonusPopup(points) {
+    const popup = document.createElement('div');
+    popup.className = 'bonusPopup';
+    popup.textContent = `+${points} pts`;
+    gameArea.appendChild(popup);
+    setTimeout(() => popup.remove(), 1000);
+  }
+
   function updateComboBadge() {
     comboBadge.textContent = `Combo: ${combo}`;
   }
@@ -142,6 +152,7 @@
     combo++;
     updateComboBadge();
     showComboPopup(combo);
+    showBonusPopup(BONUS_POINTS);
     playBeep();
     flash();
     const rect = robot.getBoundingClientRect();
