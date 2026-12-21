@@ -9,6 +9,7 @@
   h1#title{font-size:2.5rem;margin:0.5rem;color:#0097a7;animation:pulse 2s infinite;}
   @keyframes pulse{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:0.8;}100%{transform:scale(1);opacity:1;}}
   #beatCounter{font-size:1.5rem;margin:0.5rem;color:#d32f2f;}
+  #comboBadge{position:absolute;top:10px;right:10px;background:#ff5722;color:#fff;padding:4px 8px;border-radius:12px;font-weight:bold;font-size:1rem;pointer-events:none;}
   #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#e0f7fa;overflow:hidden;border:2px solid #0097a7;border-radius:8px;}
   #robot{position:absolute;bottom:10px;left:0;width:60px;height:60px;background:#ffeb3b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;user-select:none;}
   #arrowPrompt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:4rem;color:#ff5722;pointer-events:none;opacity:0;animation:blink 1s infinite;}
@@ -35,6 +36,7 @@
 
 <h1 id="title">Robot Rhythm</h1>
 <p id="beatCounter">Beat: 0</p>
+<div id="comboBadge">Combo: 0</div>
 
 <div id="gameArea">
   <div id="robot">🤖</div>
@@ -63,6 +65,7 @@
   const beatCounter = document.getElementById('beatCounter');
   const arrowPrompt = document.getElementById('arrowPrompt');
   const soundToggle = document.getElementById('soundToggle');
+  const comboBadge = document.getElementById('comboBadge');
 
   const GAME_TIME = 10000;
   const BEAT_INTERVAL = 1000;
@@ -106,6 +109,7 @@
     combo = 0;
     beatCounter.textContent = 'Beat: 0';
     arrowPrompt.style.opacity = '0';
+    comboBadge.textContent = 'Combo: 0';
   }
 
   function flash() {
@@ -122,14 +126,20 @@
     setTimeout(() => popup.remove(), 800);
   }
 
+  function updateComboBadge() {
+    comboBadge.textContent = `Combo: ${combo}`;
+  }
+
   function registerHit() {
     combo++;
+    updateComboBadge();
     showComboPopup(combo);
     playBeep();
   }
 
   function registerMiss() {
     combo = 0;
+    updateComboBadge();
   }
 
   function createParticle(x, y) {
