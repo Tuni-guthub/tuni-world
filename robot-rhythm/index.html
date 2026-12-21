@@ -23,6 +23,8 @@
   #submitScore:active{background:#388e3c;}
   .comboPopup{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);color:#000;font-weight:bold;padding:4px 8px;border-radius:4px;pointer-events:none;animation:pop 0.6s forwards;}
   @keyframes pop{0%{opacity:0;transform:translate(-50%,-20px) scale(0.8);}50%{opacity:1;transform:translate(-50%,-20px) scale(1.1);}100%{opacity:0;transform:translate(-50%,-20px) scale(1);}}
+  #soundToggle{background:#ff9800;}
+  #soundToggle:active{background:#fb8c00;}
 </style>
 </head>
 <body>
@@ -37,6 +39,7 @@
 <div id="info">
   <p>Tap / press any key to start. The robot will dance for 10 seconds. Try to keep it moving!</p>
   <button id="startBtn">Start Game</button>
+  <button id="soundToggle">Sound: On</button>
 </div>
 
 <div id="scoreBoard">
@@ -54,10 +57,11 @@
   const topList = document.getElementById('topList');
   const beatCounter = document.getElementById('beatCounter');
   const arrowPrompt = document.getElementById('arrowPrompt');
+  const soundToggle = document.getElementById('soundToggle');
 
-  const GAME_TIME = 10000; // 10 seconds
-  const BEAT_INTERVAL = 1000; // 1 second per beat
-  const HIT_WINDOW = 500; // ms after beat start where input counts as hit
+  const GAME_TIME = 10000;
+  const BEAT_INTERVAL = 1000;
+  const HIT_WINDOW = 500;
   let startTime = null;
   let animationId = null;
   let direction = 1;
@@ -67,6 +71,27 @@
   let nextBeatTime = 0;
   let beatStartTime = 0;
   let combo = 0;
+  let muted = false;
+  let ctx, beepOsc, beepGain;
+
+  function initAudio() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    beepOsc = ctx.createOscillator();
+    beepGain = ctx.createGain();
+    beepOsc.type = 'square';
+    beepOsc.frequency.value = 440;
+    beepGain.gain.value = 0;
+    beepOsc.connect(beepGain).connect(ctx.destination);
+    beepOsc.start();
+  }
+
+  function playBeep() {
+    if (muted) return;
+    beepGain.gain.cancelScheduledValues(ctx.currentTime);
+    beepGain.gain.setValueAtTime(0, ctx.currentTime);
+    beepGain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.01);
+    beepGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+  }
 
   function resetRobot() {
     robot.style.left = '0px';
@@ -94,6 +119,7 @@
   function registerHit() {
     combo++;
     showComboPopup(combo);
+    playBeep();
   }
 
   function registerMiss() {
@@ -205,7 +231,14 @@
     }
   }
 
+  function toggleSound() {
+    muted = !muted;
+    soundToggle.textContent = `Sound: ${muted ? 'Off' : 'On'}`;
+  }
+
+  initAudio();
   startBtn.addEventListener('click', startGame);
+  soundToggle.addEventListener('click', toggleSound);
   document.addEventListener('keydown', handleInput);
   document.addEventListener('touchstart', handleInput, {passive:true});
 })();
