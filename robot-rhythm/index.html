@@ -12,12 +12,15 @@
   #arrowPrompt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:4rem;color:#ff5722;pointer-events:none;opacity:0;animation:blink 1s infinite;}
   @keyframes blink{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
   #info{margin-top:1rem;text-align:center;}
-  #scoreBoard{margin-top:1rem;width:90%;max-width:400px;background:#fff;border:1px solid #ccc;padding:0.5rem;border-radius:4px;}
+  #scoreBoard{margin-top:1rem;width:90%;max-width:400px;background:#fff;border:1px solid #ccc;padding:0.5rem;border-radius:4px;display:none;}
   #scoreBoard h2{margin:0 0 0.5rem 0;font-size:1.2rem;}
   #scoreBoard ul{list-style:none;padding:0;margin:0;}
   #scoreBoard li{padding:0.2rem 0;}
   button{padding:0.5rem 1rem;font-size:1rem;background:#0097a7;color:#fff;border:none;border-radius:4px;cursor:pointer;}
   button:active{background:#00796b;}
+  #nameInput{margin-top:0.5rem;padding:0.3rem;font-size:1rem;width:80%;max-width:200px;}
+  #submitScore{margin-top:0.5rem;padding:0.4rem 0.8rem;font-size:1rem;background:#4caf50;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+  #submitScore:active{background:#388e3c;}
 </style>
 </head>
 <body>
@@ -34,7 +37,7 @@
   <button id="startBtn">Start Game</button>
 </div>
 
-<div id="scoreBoard" style="display:none;">
+<div id="scoreBoard">
   <h2>Top Scores</h2>
   <ul id="topList"></ul>
 </div>
@@ -54,8 +57,8 @@
   const BEAT_INTERVAL = 1000; // 1 second per beat
   let startTime = null;
   let animationId = null;
-  let direction = 1; // 1 = right, -1 = left
-  let speed = 200; // pixels per second
+  let direction = 1;
+  let speed = 200;
   let distance = 0;
   let beatCount = 0;
   let nextBeatTime = 0;
@@ -80,10 +83,9 @@
     const delta = (timestamp - (gameLoop.lastTimestamp || timestamp)) / 1000;
     gameLoop.lastTimestamp = timestamp;
 
-    // move robot
     const currentLeft = parseFloat(robot.style.left);
     let newLeft = currentLeft + direction * speed * delta;
-    const maxLeft = gameArea.clientWidth - robot.offsetWidth - 10; // 10px margin
+    const maxLeft = gameArea.clientWidth - robot.offsetWidth - 10;
 
     if (newLeft > maxLeft) {
       newLeft = maxLeft;
@@ -95,12 +97,11 @@
     robot.style.left = newLeft + 'px';
     distance += Math.abs(newLeft - currentLeft);
 
-    // beat counter
     if (elapsed >= nextBeatTime) {
       beatCount++;
       beatCounter.textContent = `Beat: ${beatCount}`;
       arrowPrompt.style.opacity = '1';
-      setTimeout(() => arrowPrompt.style.opacity = '0', 500); // fade out after half beat
+      setTimeout(() => arrowPrompt.style.opacity = '0', 500);
       flash();
       nextBeatTime += BEAT_INTERVAL;
     }
@@ -127,23 +128,38 @@
     startBtn.disabled = false;
     const finalScore = Math.round(distance);
     info.querySelector('p').textContent = `Game over! Your score: ${finalScore}`;
-    const name = prompt('Enter your name (max 16 chars):', '').slice(0,16);
-    if (name) {
+
+    // ask for name
+    const nameDiv = document.createElement('div');
+    const input = document.createElement('input');
+    input.id = 'nameInput';
+    input.maxLength = 16;
+    input.placeholder = 'Your name (max 16 chars)';
+    const submit = document.createElement('button');
+    submit.id = 'submitScore';
+    submit.textContent = 'Submit Score';
+    nameDiv.appendChild(input);
+    nameDiv.appendChild(submit);
+    info.appendChild(nameDiv);
+
+    submit.addEventListener('click', () => {
+      const name = input.value.trim().slice(0,16);
+      if (!name) return;
       if (window.TuniScores && typeof TuniScores.submit === 'function') {
         TuniScores.submit(name, finalScore).then(showTop);
       } else {
         showTop([]);
       }
-    } else {
-      showTop([]);
-    }
+      // clean up name input UI
+      nameDiv.remove();
+    });
   }
 
-  function showTop(_top) {
-    const fetchTop = (window.TuniScores && typeof TuniScores.top === 'function')
+  function showTop(_fallback) {
+    const fetch = (window.TuniScores && typeof TuniScores.top === 'function')
       ? TuniScores.top()
-      : Promise.resolve(_top);
-    fetchTop.then(list => {
+      : Promise.resolve(_fallback);
+    fetch.then(list => {
       topList.innerHTML = '';
       list.slice(0,10).forEach(entry => {
         const li = document.createElement('li');
@@ -154,7 +170,6 @@
     });
   }
 
-  // start on button click or any key/tap
   startBtn.addEventListener('click', startGame);
   document.addEventListener('keydown', e => {
     if (!startBtn.disabled) startGame();
