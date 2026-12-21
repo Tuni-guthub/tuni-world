@@ -16,9 +16,9 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- Added a blinking arrow prompt that appears on every beat to indicate pressing the spacebar.
-- Updated CSS for the arrow and its animation.
-- Minor layout tweaks to accommodate the new prompt.
+- Added a colorful background flash on every beat to enhance visual feedback.
+- Updated CSS to include a smooth background transition.
+- Minor layout tweaks to keep everything readable.
 
 Enjoy the rhythm!  
 — Tuni’s careful coding helper
