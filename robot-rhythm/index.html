@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#f0f8ff;color:#333;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  #beatCounter{font-size:1.5rem;margin:0.5rem;color:#d32f2f;}
   #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#e0f7fa;overflow:hidden;border:2px solid #0097a7;border-radius:8px;}
   #robot{position:absolute;bottom:10px;left:0;width:60px;height:60px;background:#ffeb3b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;user-select:none;}
   #info{margin-top:1rem;text-align:center;}
@@ -18,6 +19,8 @@
 </style>
 </head>
 <body>
+
+<p id="beatCounter">Beat: 0</p>
 
 <div id="gameArea">
   <div id="robot">🤖</div>
@@ -41,17 +44,23 @@
   const info = document.getElementById('info');
   const scoreBoard = document.getElementById('scoreBoard');
   const topList = document.getElementById('topList');
+  const beatCounter = document.getElementById('beatCounter');
 
   const GAME_TIME = 10000; // 10 seconds
+  const BEAT_INTERVAL = 1000; // 1 second per beat
   let startTime = null;
   let animationId = null;
   let direction = 1; // 1 = right, -1 = left
   let speed = 200; // pixels per second
   let distance = 0;
+  let beatCount = 0;
+  let nextBeatTime = 0;
 
   function resetRobot() {
     robot.style.left = '0px';
     distance = 0;
+    beatCount = 0;
+    beatCounter.textContent = 'Beat: 0';
   }
 
   function gameLoop(timestamp) {
@@ -75,6 +84,13 @@
     robot.style.left = newLeft + 'px';
     distance += Math.abs(newLeft - currentLeft);
 
+    // beat counter
+    if (elapsed >= nextBeatTime) {
+      beatCount++;
+      beatCounter.textContent = `Beat: ${beatCount}`;
+      nextBeatTime += BEAT_INTERVAL;
+    }
+
     if (elapsed < GAME_TIME) {
       animationId = requestAnimationFrame(gameLoop);
     } else {
@@ -88,6 +104,7 @@
     info.querySelector('p').textContent = 'Keep tapping or pressing keys to keep the robot dancing!';
     startTime = null;
     gameLoop.lastTimestamp = null;
+    nextBeatTime = BEAT_INTERVAL;
     animationId = requestAnimationFrame(gameLoop);
   }
 
@@ -98,7 +115,6 @@
     info.querySelector('p').textContent = `Game over! Your score: ${finalScore}`;
     const name = prompt('Enter your name (max 16 chars):', '').slice(0,16);
     if (name) {
-      // submit score
       if (window.TuniScores && typeof TuniScores.submit === 'function') {
         TuniScores.submit(name, finalScore).then(showTop);
       } else {
@@ -110,7 +126,6 @@
   }
 
   function showTop(_top) {
-    // fetch top list (fallback to passed list)
     const fetchTop = (window.TuniScores && typeof TuniScores.top === 'function')
       ? TuniScores.top()
       : Promise.resolve(_top);
