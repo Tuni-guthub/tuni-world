@@ -10,7 +10,8 @@
   @keyframes pulse{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:0.8;}100%{transform:scale(1);opacity:1;}}
   #beatCounter{font-size:1.5rem;margin:0.5rem;color:#d32f2f;}
   #comboBadge{position:absolute;top:10px;right:10px;background:#ff5722;color:#fff;padding:4px 8px;border-radius:12px;font-weight:bold;font-size:1rem;pointer-events:none;}
-  #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#e0f7fa;overflow:hidden;border:2px solid #0097a7;border-radius:8px;}
+  #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#e0f7fa;overflow:hidden;border:2px solid #0097a7;border-radius:8px;animation:pulseGlow 3s infinite;}
+  @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(0,151,167,0.4);}50%{box-shadow:0 0 15px 5px rgba(0,151,167,0.6);}100%{box-shadow:0 0 0 0 rgba(0,151,167,0.4);}}
   #robot{position:absolute;bottom:10px;left:0;width:60px;height:60px;background:#ffeb3b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;user-select:none;}
   #arrowPrompt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:4rem;color:#ff5722;pointer-events:none;opacity:0;animation:blink 1s infinite;}
   @keyframes blink{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
@@ -135,7 +136,7 @@
     updateComboBadge();
     showComboPopup(combo);
     playBeep();
-    flash(); // score flash effect
+    flash();
   }
 
   function registerMiss() {
