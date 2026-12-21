@@ -31,6 +31,13 @@
   #soundToggle:active{background:#fb8c00;}
   .particle{position:absolute;width:6px;height:6px;border-radius:50%;background:#ff5722;pointer-events:none;animation:fade 0.8s forwards;}
   @keyframes fade{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(0.5);}}
+  /* floating note */
+  .note{position:absolute;bottom:-30px;left:20%;font-size:2rem;color:#ff4081;pointer-events:none;animation:floatNote 4s linear infinite;}
+  @keyframes floatNote{
+    0%{transform:translateY(0) rotate(0deg);opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}
+  }
 </style>
 </head>
 <body>
@@ -42,6 +49,7 @@
 <div id="gameArea">
   <div id="robot">🤖</div>
   <div id="arrowPrompt">⬆️</div>
+  <div class="note">♪</div>
 </div>
 
 <div id="info">
