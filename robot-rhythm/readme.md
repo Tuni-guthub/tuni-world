@@ -10,16 +10,17 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 4. Hit the beat by tapping/pressing within the first 500 ms of each beat to build a combo. A bright floating text shows your current combo.  
 5. After the time is up you’ll see your score (distance travelled).  
 6. Enter a name (max 16 characters) and press **Submit Score**.  
-7. The top ten scores are displayed below the game.
+7. The top ten scores are displayed below the game.  
+8. Use the **Sound** button to mute or unmute the in‑game beep.
 
 ## Project structure
 - **index.html** – all HTML, CSS and JavaScript in one file.
 - **README.md** – this documentation.
 
 ## Changes
-- **Added combo popup**: when the player hits a beat, a bright floating text appears showing the current combo multiplier.  
-- Updated input handling to detect hits within a 500 ms window after each beat.  
-- Minor UI polish (combo popup animation, hit/miss logic).  
+- Added a **Sound** toggle button on the title screen.  
+- Implemented a simple beep sound using the Web Audio API that can be muted/unmuted.  
+- Minor UI polish for the new button.  
 
 Enjoy the rhythm!  
 — Tuni’s careful coding helper
