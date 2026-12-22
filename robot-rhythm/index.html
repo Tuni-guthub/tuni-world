@@ -36,6 +36,12 @@
   @keyframes floatNote{0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:1;}100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}}
   #healthBar{position:absolute;top:10px;left:10px;width:200px;height:20px;background:#ccc;border:1px solid #333;border-radius:4px;}
   #healthFill{height:100%;background:#4caf50;width:100%;}
+  /* visual hit flash */
+  .hitFlash{animation:hitFlashAnim 0.2s forwards;}
+  @keyframes hitFlashAnim{
+    0%{background:#ffeb3b;}
+    100%{background:#e0f7fa;}
+  }
 </style>
 </head>
 <body>
@@ -205,6 +211,9 @@
     showBonusPopup(BONUS_POINTS);
     playBeep();
     flash();
+    // visual hit flash
+    gameArea.classList.add('hitFlash');
+    setTimeout(() => gameArea.classList.remove('hitFlash'), 200);
     const rect = robot.getBoundingClientRect();
     const areaRect = gameArea.getBoundingClientRect();
     const x = rect.left - areaRect.left + robot.offsetWidth/2;
