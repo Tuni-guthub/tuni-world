@@ -306,14 +306,12 @@
 
   function togglePause() {
     if (paused) {
-      // resume
       paused = false;
       pauseOffset += performance.now() - pauseStart;
       pauseStart = 0;
       pauseBtn.textContent = '⏸ Pause';
       animationId = requestAnimationFrame(gameLoop);
     } else {
-      // pause
       paused = true;
       pauseStart = performance.now();
       cancelAnimationFrame(animationId);
