@@ -103,6 +103,7 @@
   let health = MAX_HEALTH;
   let ctx, beepOsc, beepGain, missOsc, missGain;
   const particles = [];
+  const originalInfoText = info.querySelector('p').textContent;
 
   function initAudio() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -305,6 +306,12 @@
     nameDiv.appendChild(submit);
     info.appendChild(nameDiv);
 
+    const backBtn = document.createElement('button');
+    backBtn.id = 'backBtn';
+    backBtn.textContent = 'Back to Menu';
+    backBtn.style.marginTop = '0.5rem';
+    info.appendChild(backBtn);
+
     submit.addEventListener('click', () => {
       const name = input.value.trim().slice(0,16);
       if (!name) return;
@@ -314,6 +321,15 @@
         showTop([]);
       }
       nameDiv.remove();
+      backBtn.remove();
+    });
+
+    backBtn.addEventListener('click', () => {
+      info.querySelector('p').textContent = originalInfoText;
+      scoreBoard.style.display = 'none';
+      topList.innerHTML = '';
+      nameDiv.remove();
+      backBtn.remove();
     });
   }
 
