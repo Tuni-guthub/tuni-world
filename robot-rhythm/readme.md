@@ -6,15 +6,15 @@ No external libraries, fonts, or network calls are used (except the provided
 `window.TuniScores` helper for high scores).
 
 ## Changes
-- **Added a live score counter** at the top of the screen (shows the distance‑based score while playing).
-- Updated the UI to display the score alongside the beat counter.
-- Minor adjustments to keep the new element styled and updated.
+- **Added a live combo counter** displayed in the top‑right corner (e.g., “Combo x3”).  
+- Updated the UI to show the combo alongside the score and beat counter.  
+- Minor style tweaks to keep the new element clear and bright.
 
 ## How to Play
 1. Press **Start Game** (or tap / press any key) to begin.  
 2. The robot moves left‑right; a flashing arrow indicates each beat.  
-3. Tap / press a key **on time** (within the hit window) to keep the robot dancing and increase your score.  
-4. Misses reduce health; the game ends after 10 seconds or when health reaches 0.  
+3. Tap / press a key **on time** (within the hit window) to keep the robot dancing, increase your score, and build a combo.  
+4. Misses reset the combo and reduce health; the game ends after 10 seconds or when health reaches 0.  
 5. After the game, enter your name (max 16 chars) to submit the score and see the top ten.
 
 Enjoy!  
