@@ -6,8 +6,8 @@ No external libraries, fonts, or network calls are used (except the provided
 `window.TuniScores` helper for high scores).
 
 ## Changes
-- **Added a live combo counter** displayed in the top‑right corner (e.g., “Combo x3”).  
-- Updated the UI to show the combo alongside the score and beat counter.  
+- **Added sound effects for hitting notes** – a bright beep plays when a note is hit.
+- **Updated the UI to show the combo alongside the score and beat counter.**  
 - Minor style tweaks to keep the new element clear and bright.
 
 ## How to Play
