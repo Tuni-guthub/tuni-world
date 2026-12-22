@@ -353,6 +353,12 @@
     backBtn.style.marginTop = '0.5rem';
     info.appendChild(backBtn);
 
+    const restartBtn = document.createElement('button');
+    restartBtn.id = 'restartBtn';
+    restartBtn.textContent = 'Restart';
+    restartBtn.style.marginTop = '0.5rem';
+    info.appendChild(restartBtn);
+
     submit.addEventListener('click', () => {
       const name = input.value.trim().slice(0,16);
       if (!name) return;
@@ -363,6 +369,7 @@
       }
       nameDiv.remove();
       backBtn.remove();
+      restartBtn.remove();
     });
 
     backBtn.addEventListener('click', () => {
@@ -371,6 +378,17 @@
       topList.innerHTML = '';
       nameDiv.remove();
       backBtn.remove();
+      restartBtn.remove();
+    });
+
+    restartBtn.addEventListener('click', () => {
+      info.querySelector('p').textContent = originalInfoText;
+      scoreBoard.style.display = 'none';
+      topList.innerHTML = '';
+      nameDiv.remove();
+      backBtn.remove();
+      restartBtn.remove();
+      startGame();
     });
   }
 
