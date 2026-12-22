@@ -20,7 +20,7 @@
   #scoreBoard h2{margin:0 0 0.5rem 0;font-size:1.2rem;}
   #scoreBoard ul{list-style:none;padding:0;margin:0;}
   #scoreBoard li{padding:0.2rem 0;}
-  button{padding:0.5rem 1rem;font-size:1rem;background:#0097a7;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+  button{padding:0.5rem 1rem;font-size:1rem;background:#0097a7;color:#fff;border:none;border-radius:4px;cursor:pointer;margin:0.3rem;}
   button:active{background:#00796b;}
   #nameInput{margin-top:0.5rem;padding:0.3rem;font-size:1rem;width:80%;max-width:200px;}
   #submitScore{margin-top:0.5rem;padding:0.4rem 0.8rem;font-size:1rem;background:#4caf50;color:#fff;border:none;border-radius:4px;cursor:pointer;}
@@ -61,6 +61,7 @@
   </select>
   <br><br>
   <button id="startBtn">Start Game</button>
+  <button id="pauseBtn" style="display:none;">⏸ Pause</button>
   <button id="soundToggle">Sound: On</button>
 </div>
 
@@ -74,6 +75,7 @@
   const robot = document.getElementById('robot');
   const gameArea = document.getElementById('gameArea');
   const startBtn = document.getElementById('startBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
   const info = document.getElementById('info');
   const scoreBoard = document.getElementById('scoreBoard');
   const topList = document.getElementById('topList');
@@ -90,6 +92,7 @@
   const BONUS_POINTS = 10;
   const MAX_HEALTH = 100;
   const MISS_HEALTH_LOSS = 10;
+
   let startTime = null;
   let animationId = null;
   let direction = 1;
@@ -104,6 +107,11 @@
   let ctx, beepOsc, beepGain, missOsc, missGain;
   const particles = [];
   const originalInfoText = info.querySelector('p').textContent;
+
+  // pause state
+  let paused = false;
+  let pauseStart = 0;
+  let pauseOffset = 0;
 
   function initAudio() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -237,7 +245,7 @@
 
   function gameLoop(timestamp) {
     if (!startTime) startTime = timestamp;
-    const elapsed = timestamp - startTime;
+    const elapsed = timestamp - startTime - pauseOffset;
     const delta = (timestamp - (gameLoop.lastTimestamp || timestamp)) / 1000;
     gameLoop.lastTimestamp = timestamp;
 
@@ -281,6 +289,10 @@
   function startGame() {
     resetRobot();
     startBtn.disabled = true;
+    pauseBtn.style.display = 'inline-block';
+    pauseBtn.textContent = '⏸ Pause';
+    paused = false;
+    pauseOffset = 0;
     info.querySelector('p').textContent = 'Keep tapping or pressing keys to keep the robot dancing!';
     startTime = null;
     gameLoop.lastTimestamp = null;
@@ -288,9 +300,27 @@
     animationId = requestAnimationFrame(gameLoop);
   }
 
+  function togglePause() {
+    if (paused) {
+      // resume
+      paused = false;
+      pauseOffset += performance.now() - pauseStart;
+      pauseStart = 0;
+      pauseBtn.textContent = '⏸ Pause';
+      animationId = requestAnimationFrame(gameLoop);
+    } else {
+      // pause
+      paused = true;
+      pauseStart = performance.now();
+      cancelAnimationFrame(animationId);
+      pauseBtn.textContent = '▶ Resume';
+    }
+  }
+
   function endGame() {
     cancelAnimationFrame(animationId);
     startBtn.disabled = false;
+    pauseBtn.style.display = 'none';
     const finalScore = Math.round(distance);
     info.querySelector('p').textContent = `Game over! Your score: ${finalScore}`;
 
@@ -353,6 +383,7 @@
       startGame();
       return;
     }
+    if (paused) return;
     const now = performance.now();
     if (now - beatStartTime <= HIT_WINDOW) {
       registerHit();
@@ -368,6 +399,7 @@
 
   initAudio();
   startBtn.addEventListener('click', startGame);
+  pauseBtn.addEventListener('click', togglePause);
   soundToggle.addEventListener('click', toggleSound);
   document.addEventListener('keydown', handleInput);
   document.addEventListener('touchstart', handleInput, {passive:true});
