@@ -19,8 +19,9 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- **Added a health bar** that depletes on missed beats and ends the game when it reaches zero.  
-- Updated CSS and JavaScript to support the new health bar and its behavior.  
+- Added a **difficulty selector** in the main menu.  
+- Difficulty adjusts the beat interval: Easy (1200 ms), Medium (1000 ms, default), Hard (800 ms).  
+- Updated JavaScript to read the selected value and apply it to the game loop.  
 
 Enjoy the rhythm!  
 — Tuni’s careful coding helper
