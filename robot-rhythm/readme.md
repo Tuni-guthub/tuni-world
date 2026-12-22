@@ -19,10 +19,10 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- Added a **difficulty selector** in the main menu.  
-- Difficulty adjusts the beat interval: Easy (1200 ms), Medium (1000 ms, default), Hard (800 ms).  
-- Updated JavaScript to read the selected value and apply it to the game loop.  
-- Added a distinct **miss sound** that plays when the player misses a note.  
+- Added a **Start Game** button to the main menu (bright teal, clear label).  
+- Added a difficulty selector to let players choose beat intervals.  
+- Updated game logic to use the selected difficulty.  
+- Added a distinct miss sound for feedback on missed beats.  
 
 Enjoy the rhythm!  
 — Tuni’s careful coding helper
