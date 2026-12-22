@@ -6,8 +6,8 @@ No external libraries, fonts, or network calls are used (except the provided
 `window.TuniScores` helper for high scores).
 
 ## Changes
-- **Added sound effects for hitting notes** – a bright beep plays when a note is hit.
-- **Updated the UI to show the combo alongside the score and beat counter.**  
+- **Added visual feedback flash when a note is hit correctly** – the game area briefly glows bright orange on a successful hit.  
+- Updated the UI to show the combo alongside the score and beat counter.  
 - Minor style tweaks to keep the new element clear and bright.
 
 ## How to Play
