@@ -44,7 +44,7 @@
 
 <h1 id="title">Robot Rhythm</h1>
 <p id="beatCounter">Beat: 0</p>
-<div id="comboBadge">Combo: 0</div>
+<div id="comboBadge">Combo x1</div>
 
 <div id="gameArea">
   <div id="robot">🤖</div>
@@ -79,7 +79,7 @@
   const GAME_TIME = 10000;
   const BEAT_INTERVAL = 1000;
   const HIT_WINDOW = 500;
-  const BONUS_POINTS = 10; // points shown in popup
+  const BONUS_POINTS = 10;
   let startTime = null;
   let animationId = null;
   let direction = 1;
@@ -119,7 +119,7 @@
     combo = 0;
     beatCounter.textContent = 'Beat: 0';
     arrowPrompt.style.opacity = '0';
-    comboBadge.textContent = 'Combo: 0';
+    updateComboBadge();
   }
 
   function flash() {
@@ -131,7 +131,7 @@
   function showComboPopup(value) {
     const popup = document.createElement('div');
     popup.className = 'comboPopup';
-    popup.textContent = `Combo ${value}!`;
+    popup.textContent = `Combo x${value}!`;
     gameArea.appendChild(popup);
     setTimeout(() => popup.remove(), 800);
   }
@@ -145,7 +145,9 @@
   }
 
   function updateComboBadge() {
-    comboBadge.textContent = `Combo: ${combo}`;
+    // Multiplier is at least 1; increase by 1 for each successful hit in a row
+    const multiplier = Math.max(1, combo);
+    comboBadge.textContent = `Combo x${multiplier}`;
   }
 
   function registerHit() {
