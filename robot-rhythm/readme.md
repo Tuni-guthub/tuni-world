@@ -8,19 +8,19 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 2. Tap anywhere, press any key, or click **Start Game**.  
 3. The robot will move left‑right for 10 seconds while a beat counter ticks and a blinking arrow prompts you.  
 4. Hit the beat within the first 500 ms to build a **combo multiplier**. The badge in the top‑right shows `Combo xN` where *N* grows with each consecutive hit. A floating popup also shows the bonus points earned.  
-5. After time is up you’ll see your score (distance travelled).  
-6. Enter a name (max 16 characters) and press **Submit Score**.  
-7. The top ten scores are displayed below the game.  
-8. Use the **Sound** button to mute or unmute the beep.
+5. Missing a beat gradually reduces your **health bar**. If health reaches zero the game ends early.  
+6. After time is up you’ll see your score (distance travelled).  
+7. Enter a name (max 16 characters) and press **Submit Score**.  
+8. The top ten scores are displayed below the game.  
+9. Use the **Sound** button to mute or unmute the beep.
 
 ## Project structure
 - **index.html** – all HTML, CSS and JavaScript in one file.  
 - **README.md** – this documentation.
 
 ## Changes
-- **Added a combo multiplier display** (`Combo xN`) that updates with each successful hit.  
-- Implemented floating bonus‑points popup (`+10 pts`) shown on each hit.  
-- Updated CSS and JavaScript to support the new multiplier badge and popup.  
+- **Added a health bar** that depletes on missed beats and ends the game when it reaches zero.  
+- Updated CSS and JavaScript to support the new health bar and its behavior.  
 
 Enjoy the rhythm!  
 — Tuni’s careful coding helper
