@@ -38,6 +38,8 @@
     10%{opacity:1;}
     100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}
   }
+  #healthBar{position:absolute;top:10px;left:10px;width:200px;height:20px;background:#ccc;border:1px solid #333;border-radius:4px;}
+  #healthFill{height:100%;background:#4caf50;width:100%;}
 </style>
 </head>
 <body>
@@ -45,6 +47,7 @@
 <h1 id="title">Robot Rhythm</h1>
 <p id="beatCounter">Beat: 0</p>
 <div id="comboBadge">Combo x1</div>
+<div id="healthBar"><div id="healthFill"></div></div>
 
 <div id="gameArea">
   <div id="robot">🤖</div>
@@ -75,11 +78,15 @@
   const arrowPrompt = document.getElementById('arrowPrompt');
   const soundToggle = document.getElementById('soundToggle');
   const comboBadge = document.getElementById('comboBadge');
+  const healthBar = document.getElementById('healthBar');
+  const healthFill = document.getElementById('healthFill');
 
   const GAME_TIME = 10000;
   const BEAT_INTERVAL = 1000;
   const HIT_WINDOW = 500;
   const BONUS_POINTS = 10;
+  const MAX_HEALTH = 100;
+  const MISS_HEALTH_LOSS = 10;
   let startTime = null;
   let animationId = null;
   let direction = 1;
@@ -90,6 +97,7 @@
   let beatStartTime = 0;
   let combo = 0;
   let muted = false;
+  let health = MAX_HEALTH;
   let ctx, beepOsc, beepGain;
   const particles = [];
 
@@ -117,9 +125,19 @@
     distance = 0;
     beatCount = 0;
     combo = 0;
+    health = MAX_HEALTH;
+    updateComboBadge();
+    updateHealth();
     beatCounter.textContent = 'Beat: 0';
     arrowPrompt.style.opacity = '0';
-    updateComboBadge();
+  }
+
+  function updateHealth() {
+    const pct = Math.max(0, Math.min(health, MAX_HEALTH));
+    healthFill.style.width = pct + '%';
+    if (pct <= 0) {
+      endGame();
+    }
   }
 
   function flash() {
@@ -145,7 +163,6 @@
   }
 
   function updateComboBadge() {
-    // Multiplier is at least 1; increase by 1 for each successful hit in a row
     const multiplier = Math.max(1, combo);
     comboBadge.textContent = `Combo x${multiplier}`;
   }
@@ -167,6 +184,9 @@
   function registerMiss() {
     combo = 0;
     updateComboBadge();
+    health -= MISS_HEALTH_LOSS;
+    if (health < 0) health = 0;
+    updateHealth();
   }
 
   function createParticle(x, y) {
@@ -230,7 +250,7 @@
       nextBeatTime += BEAT_INTERVAL;
     }
 
-    if (elapsed < GAME_TIME) {
+    if (elapsed < GAME_TIME && health > 0) {
       animationId = requestAnimationFrame(gameLoop);
     } else {
       endGame();
