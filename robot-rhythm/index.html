@@ -101,7 +101,7 @@
   let combo = 0;
   let muted = false;
   let health = MAX_HEALTH;
-  let ctx, beepOsc, beepGain;
+  let ctx, beepOsc, beepGain, missOsc, missGain;
   const particles = [];
 
   function initAudio() {
@@ -113,6 +113,14 @@
     beepGain.gain.value = 0;
     beepOsc.connect(beepGain).connect(ctx.destination);
     beepOsc.start();
+
+    missOsc = ctx.createOscillator();
+    missGain = ctx.createGain();
+    missOsc.type = 'sine';
+    missOsc.frequency.value = 220;
+    missGain.gain.value = 0;
+    missOsc.connect(missGain).connect(ctx.destination);
+    missOsc.start();
   }
 
   function playBeep() {
@@ -121,6 +129,14 @@
     beepGain.gain.setValueAtTime(0, ctx.currentTime);
     beepGain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.01);
     beepGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+  }
+
+  function playMissSound() {
+    if (muted) return;
+    missGain.gain.cancelScheduledValues(ctx.currentTime);
+    missGain.gain.setValueAtTime(0, ctx.currentTime);
+    missGain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 0.01);
+    missGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
   }
 
   function resetRobot() {
@@ -190,6 +206,7 @@
     health -= MISS_HEALTH_LOSS;
     if (health < 0) health = 0;
     updateHealth();
+    playMissSound();
   }
 
   function createParticle(x, y) {
