@@ -19,7 +19,7 @@ The page uses only plain HTML, CSS and JavaScript – no external libraries, fon
 - **README.md** – this documentation.
 
 ## Changes
-- Added a **Start Game** button to the main menu (bright teal, clear label).  
+- Added a **Back to Menu** button on the game over screen to return to the main menu.  
 - Added a difficulty selector to let players choose beat intervals.  
 - Updated game logic to use the selected difficulty.  
 - Added a distinct miss sound for feedback on missed beats.  
