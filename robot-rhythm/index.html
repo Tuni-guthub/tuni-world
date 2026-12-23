@@ -177,8 +177,7 @@
     setTimeout(() => popup.remove(), 1000);
   }
   function updateComboBadge() {
-    const multiplier = Math.max(1, combo);
-    comboBadge.textContent = `Combo x${multiplier}`;
+    comboBadge.textContent = `Combo x${Math.max(1, combo)}`;
   }
   function registerHit() {
     combo++;
