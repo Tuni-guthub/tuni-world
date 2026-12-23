@@ -24,6 +24,7 @@ The robot dances to a beat; tap or press any key to keep it moving. If you miss 
 
 ## Changes
 
+- **Added a combo counter that tracks consecutive successful hits** (displayed in the top‑right corner and as pop‑ups).  
 - **Added a sound effect for correct hits** (a short beep when the robot lands on a note).  
 - Added a **Restart** button to the game‑over screen, which resets the game state and starts a new round immediately.  
 - **Added a bright flash around the robot on successful hits** (visual feedback).
