@@ -377,7 +377,7 @@
   startBtn.addEventListener('click', startGame);
   pauseBtn.addEventListener('click', togglePause);
   soundToggle.addEventListener('click', toggleSound);
-  document.addEventListener('keydown', handleInput);
+  document.addListener('keydown', handleInput);
   document.addEventListener('touchstart', handleInput, {passive:true});
 })();
 </script>
