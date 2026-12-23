@@ -10,6 +10,7 @@
   @keyframes pulse{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:0.8;}100%{transform:scale(1);opacity:1;}}
   #beatCounter, #scoreDisplay{font-size:1.5rem;margin:0.3rem;color:#d32f2f;}
   #comboBadge{position:absolute;top:10px;right:10px;background:#ff5722;color:#fff;padding:4px 8px;border-radius:12px;font-weight:bold;font-size:1rem;pointer-events:none;}
+  #lives{position:absolute;top:10px;left:10px;font-size:1.5rem;color:#e91e63;}
   #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#e0f7fa;overflow:hidden;border:2px solid #0097a7;border-radius:8px;animation:pulseGlow 3s infinite;}
   @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(0,151,167,0.4);}50%{box-shadow:0 0 15px 5px rgba(0,151,167,0.6);}100%{box-shadow:0 0 0 0 rgba(0,151,167,0.4);}}
   #robot{position:absolute;bottom:10px;left:0;width:60px;height:60px;background:#ffeb3b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;user-select:none;}
@@ -34,8 +35,6 @@
   @keyframes fade{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(0.5);}}
   .note{position:absolute;bottom:-30px;left:20%;font-size:2rem;color:#ff4081;pointer-events:none;animation:floatNote 4s linear infinite;}
   @keyframes floatNote{0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:1;}100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}}
-  #healthBar{position:absolute;top:10px;left:10px;width:200px;height:20px;background:#ccc;border:1px solid #333;border-radius:4px;}
-  #healthFill{height:100%;background:#4caf50;width:100%;}
   .hitFlash{animation:hitFlashAnim 0.2s forwards;}
   @keyframes hitFlashAnim{0%{background:#ffeb3b;}100%{background:#e0f7fa;}}
 </style>
@@ -45,7 +44,7 @@
 <p id="beatCounter">Beat: 0</p>
 <p id="scoreDisplay">Score: 0</p>
 <div id="comboBadge">Combo x1</div>
-<div id="healthBar"><div id="healthFill"></div></div>
+<div id="lives">❤️❤️❤️</div>
 <div id="gameArea">
   <div id="robot">🤖</div>
   <div id="arrowPrompt">⬆️</div>
@@ -82,14 +81,13 @@
   const arrowPrompt = document.getElementById('arrowPrompt');
   const soundToggle = document.getElementById('soundToggle');
   const comboBadge = document.getElementById('comboBadge');
-  const healthBar = document.getElementById('healthBar');
-  const healthFill = document.getElementById('healthFill');
+  const livesDisplay = document.getElementById('lives');
   const difficultySelect = document.getElementById('difficulty');
   const GAME_TIME = 10000;
   const HIT_WINDOW = 500;
   const BONUS_POINTS = 10;
-  const MAX_HEALTH = 100;
-  const MISS_HEALTH_LOSS = 10;
+  const MAX_LIVES = 3;
+  const MISS_HEALTH_LOSS = 1;
   let startTime = null;
   let animationId = null;
   let direction = 1;
@@ -100,7 +98,7 @@
   let beatStartTime = 0;
   let combo = 0;
   let muted = false;
-  let health = MAX_HEALTH;
+  let lives = MAX_LIVES;
   let ctx, beepOsc, beepGain, missOsc, missGain;
   const particles = [];
   const originalInfoText = info.querySelector('p').textContent;
@@ -145,17 +143,15 @@
     distance = 0;
     beatCount = 0;
     combo = 0;
-    health = MAX_HEALTH;
+    lives = MAX_LIVES;
     updateComboBadge();
-    updateHealth();
+    updateLives();
     beatCounter.textContent = 'Beat: 0';
     scoreDisplay.textContent = 'Score: 0';
     arrowPrompt.style.opacity = '0';
   }
-  function updateHealth() {
-    const pct = Math.max(0, Math.min(health, MAX_HEALTH));
-    healthFill.style.width = pct + '%';
-    if (pct <= 0) endGame();
+  function updateLives() {
+    livesDisplay.textContent = '❤️'.repeat(lives);
   }
   function flash() {
     const colors = ['#ffeb3b','#ff5722','#4caf50','#2196f3','#9c27b0'];
@@ -197,9 +193,9 @@
   function registerMiss() {
     combo = 0;
     updateComboBadge();
-    health -= MISS_HEALTH_LOSS;
-    if (health < 0) health = 0;
-    updateHealth();
+    lives -= MISS_HEALTH_LOSS;
+    updateLives();
+    if (lives <= 0) endGame();
     playMissSound();
   }
   function createParticle(x, y) {
@@ -252,7 +248,7 @@
       beatStartTime = timestamp;
       nextBeatTime += parseInt(difficultySelect.value);
     }
-    if (elapsed < GAME_TIME && health > 0) {
+    if (elapsed < GAME_TIME && lives > 0) {
       animationId = requestAnimationFrame(gameLoop);
     } else {
       endGame();
@@ -377,7 +373,7 @@
   startBtn.addEventListener('click', startGame);
   pauseBtn.addEventListener('click', togglePause);
   soundToggle.addEventListener('click', toggleSound);
-  document.addListener('keydown', handleInput);
+  document.addEventListener('keydown', handleInput);
   document.addEventListener('touchstart', handleInput, {passive:true});
 })();
 </script>
