@@ -9,7 +9,7 @@ The robot dances to a beat; tap or press any key to keep it moving. If you miss 
 - **Touch & Keyboard support** – works on phones and computers.
 - **Responsive layout** – adapts to any screen size.
 - **Visual feedback** – flashing background, combo pop‑ups, particle bursts, **bright flash around the robot on successful hits**.
-- **Sound** – optional beep for hits and a sad tone for misses.
+- **Sound** – optional beep for hits and a sad tone for misses. **Added a distinct sound effect when the robot lands on a note correctly**.
 - **High‑score helper** – uses `window.TuniScores` to submit and display the top ten scores.
 - **Restart button** – appears on the game‑over screen, allowing you to play again immediately.
 
@@ -24,7 +24,8 @@ The robot dances to a beat; tap or press any key to keep it moving. If you miss 
 
 ## Changes
 
-- **Added a bright flash around the robot on successful hits** (visual feedback).  
-- Added a **Restart** button to the game‑over screen, which resets the game state and starts a new round immediately.
+- **Added a sound effect for correct hits** (a short beep when the robot lands on a note).  
+- Added a **Restart** button to the game‑over screen, which resets the game state and starts a new round immediately.  
+- **Added a bright flash around the robot on successful hits** (visual feedback).
 
 --- 
