@@ -126,6 +126,7 @@
   }
   function playBeep() {
     if (muted) return;
+    if (ctx.state === 'suspended') ctx.resume();
     beepGain.gain.cancelScheduledValues(ctx.currentTime);
     beepGain.gain.setValueAtTime(0, ctx.currentTime);
     beepGain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.01);
@@ -133,6 +134,7 @@
   }
   function playMissSound() {
     if (muted) return;
+    if (ctx.state === 'suspended') ctx.resume();
     missGain.gain.cancelScheduledValues(ctx.currentTime);
     missGain.gain.setValueAtTime(0, ctx.currentTime);
     missGain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 0.01);
