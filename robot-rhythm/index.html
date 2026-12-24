@@ -99,12 +99,11 @@
   let nextBeatTime = 0;
   let beatStartTime = 0;
   let combo = 0;
-  let maxCombo = 0; // track best combo
+  let maxCombo = 0;
   let muted = false;
   let lives = MAX_LIVES;
   let ctx, beepOsc, beepGain, missOsc, missGain;
   let score = 0;
-  const particles = [];
   const originalInfoText = info.querySelector('p').textContent;
   let paused = false;
   let pauseStart = 0;
@@ -216,7 +215,7 @@
     updateComboBadge();
     lives -= MISS_HEALTH_LOSS;
     updateLives();
-    if (lies <= 0) endGame();
+    if (lives <= 0) endGame();
     playMissSound();
   }
 
@@ -312,7 +311,7 @@
     cancelAnimationFrame(animationId);
     startBtn.disabled = false;
     pauseBtn.style.display = 'none';
-    const finalScore = maxCombo; // use best combo as the score
+    const finalScore = maxCombo;
     info.querySelector('p').textContent = `Game over! Your best combo: ${maxCombo}`;
     document.body.style.background = '#ff0000';
 
