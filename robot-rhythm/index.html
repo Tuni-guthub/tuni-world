@@ -316,6 +316,7 @@
     pauseBtn.style.display = 'none';
     const finalScore = score;
     info.querySelector('p').textContent = `Game over! Your score: ${finalScore}`;
+    document.body.style.background = '#ff0000'; // Change background to red on game over
     const nameDiv = document.createElement('div');
     const input = document.createElement('input');
     input.id = 'nameInput';
@@ -360,6 +361,7 @@
       nameDiv.remove();
       backBtn.remove();
       restartBtn.remove();
+      document.body.style.background = '#f0f8ff'; // reset background
     });
 
     restartBtn.addEventListener('click', () => {
@@ -369,6 +371,7 @@
       nameDiv.remove();
       backBtn.remove();
       restartBtn.remove();
+      document.body.style.background = '#f0f8ff'; // reset background
       startGame();
     });
   }
