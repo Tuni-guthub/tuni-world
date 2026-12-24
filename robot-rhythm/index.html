@@ -99,6 +99,7 @@
   let nextBeatTime = 0;
   let beatStartTime = 0;
   let combo = 0;
+  let maxCombo = 0; // track best combo
   let muted = false;
   let lives = MAX_LIVES;
   let ctx, beepOsc, beepGain, missOsc, missGain;
@@ -150,6 +151,7 @@
     distance = 0;
     beatCount = 0;
     combo = 0;
+    maxCombo = 0;
     lives = MAX_LIVES;
     score = 0;
     updateComboBadge();
@@ -191,6 +193,7 @@
 
   function registerHit() {
     combo++;
+    if (combo > maxCombo) maxCombo = combo;
     updateComboBadge();
     showComboPopup(combo);
     const earned = BONUS_POINTS * combo;
@@ -213,7 +216,7 @@
     updateComboBadge();
     lives -= MISS_HEALTH_LOSS;
     updateLives();
-    if (lives <= 0) endGame();
+    if (lies <= 0) endGame();
     playMissSound();
   }
 
@@ -225,12 +228,7 @@
     const hue = Math.floor(Math.random()*360);
     p.style.background = `hsl(${hue}, 80%, 60%)`;
     gameArea.appendChild(p);
-    particles.push(p);
-    setTimeout(() => {
-      p.remove();
-      const idx = particles.indexOf(p);
-      if (idx > -1) particles.splice(idx,1);
-    }, 800);
+    setTimeout(() => p.remove(), 800);
   }
 
   function createBurst(cx, cy) {
@@ -314,9 +312,10 @@
     cancelAnimationFrame(animationId);
     startBtn.disabled = false;
     pauseBtn.style.display = 'none';
-    const finalScore = score;
-    info.querySelector('p').textContent = `Game over! Your score: ${finalScore}`;
+    const finalScore = maxCombo; // use best combo as the score
+    info.querySelector('p').textContent = `Game over! Your best combo: ${maxCombo}`;
     document.body.style.background = '#ff0000';
+
     const nameDiv = document.createElement('div');
     const input = document.createElement('input');
     input.id = 'nameInput';
@@ -349,31 +348,31 @@
       } else {
         showTop([]);
       }
-      nameDiv.remove();
-      backBtn.remove();
-      restartBtn.remove();
+      cleanupPostGame();
     });
 
     backBtn.addEventListener('click', () => {
-      info.querySelector('p').textContent = originalInfoText;
-      scoreBoard.style.display = 'none';
-      topList.innerHTML = '';
-      nameDiv.remove();
-      backBtn.remove();
-      restartBtn.remove();
-      document.body.style.background = '#f0f8ff';
+      resetPostGame();
     });
 
     restartBtn.addEventListener('click', () => {
-      info.querySelector('p').textContent = originalInfoText;
-      scoreBoard.style.display = 'none';
-      topList.innerHTML = '';
+      resetPostGame();
+      startGame();
+    });
+
+    function cleanupPostGame() {
       nameDiv.remove();
       backBtn.remove();
       restartBtn.remove();
+    }
+
+    function resetPostGame() {
+      info.querySelector('p').textContent = originalInfoText;
+      scoreBoard.style.display = 'none';
+      topList.innerHTML = '';
       document.body.style.background = '#f0f8ff';
-      startGame();
-    });
+      cleanupPostGame();
+    }
   }
 
   function showTop(_fallback) {
