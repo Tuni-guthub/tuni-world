@@ -19,6 +19,6 @@ A tiny, self‑contained rhythm game. The robot dances across the screen to a be
 - `README.md` – this documentation.
 
 ## Changes
-**Added high‑score tracker for best combo** – the game now records the highest combo achieved in a round, submits it via `window.TuniScores.submit(name, score)`, and displays the top ten combos after game over. The score shown is the best combo, not the accumulated points.
-
+**Added visual particle effect on successful note hit** – when the robot hits a beat a burst of bright particles appears around it.  
+**Fixed typo in miss handling** – the lives counter now updates correctly.  
 *No other functionality was altered.*  
