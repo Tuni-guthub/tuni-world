@@ -15,6 +15,8 @@ A tiny, self‑contained rhythm game. The robot dances across the screen to a st
 * `README.md` – this documentation.
 
 ## Changes
+**Added start button to screen** – a visible **Start Game** button appears in the main menu, letting players begin the game with a single click or tap.
+
 **Added combo counter** – a visible badge updates with each consecutive hit, resets on miss, and shows a popup “Combo xN!” when it grows. The logic is integrated into the hit/miss handling.
 
 *(previous functionality unchanged)*
