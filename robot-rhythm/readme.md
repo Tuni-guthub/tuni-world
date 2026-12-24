@@ -1,30 +1,20 @@
 # Robot Rhythm
 
-A tiny, self‑contained rhythm game that runs entirely in a browser tab.  
-The page is a single `index.html` file with embedded CSS and JavaScript – no external assets, no libraries, no storage.  
-The robot dances to a beat; tap or press any key to keep it moving. If you miss a beat, the robot loses a heart. When time runs out or all hearts are lost, the game ends.
+A tiny, self‑contained rhythm game. The robot dances across the screen to a steady beat. Tap or press any key in time with the flashing arrow to keep the robot moving and build a combo. When the 10‑second session ends you can submit your score and see the top ten.
 
-## Features
+## How to play
+* **Start** – press the **Start Game** button or tap anywhere.
+* **Keep the beat** – an arrow flashes on each beat. Tap or press a key within 0.5 s of the flash.
+* **Combo** – each consecutive hit raises the combo counter (shown in the orange badge). Missing a beat resets it.
+* **Lives** – you have three hearts; a miss costs one heart. Lose all hearts and the game ends early.
+* **Score** – your distance travelled, shown under **Score**.
+* **Submit** – after game over, enter a name (max 16 chars) and submit to see the top scores.
 
-- **Touch & Keyboard support** – works on phones and computers.
-- **Responsive layout** – adapts to any screen size.
-- **Visual feedback** – flashing background, combo pop‑ups, particle bursts, bright flash around the robot on successful hits.
-- **Sound** – optional beep for hits and a sad tone for misses.
-- **High‑score helper** – uses `window.TuniScores` to submit and display the top ten scores.
-- **Restart button** – appears on the game‑over screen, allowing you to play again immediately.
-- **Lives system** – the player starts with three hearts. Missing a beat loses a heart; game over when hearts reach zero.
-
-## How to Play
-
-1. Tap or press any key to start the game.  
-2. A beat will appear as a flashing arrow.  
-3. Hit the beat within 500 ms to earn points and keep the robot dancing.  
-4. Miss a beat and you’ll lose a heart.  
-5. The game lasts 10 seconds.  
-6. When the game ends, you can submit your score, view the top ten, or press **Restart** to play again.
+## Files
+* `index.html` – the whole game (HTML, CSS, JavaScript). No external resources.
+* `README.md` – this documentation.
 
 ## Changes
+**Added combo counter** – a visible badge updates with each consecutive hit, resets on miss, and shows a popup “Combo xN!” when it grows. The logic is integrated into the hit/miss handling.
 
-- Added a lives system where the player has three hearts before it is game over.
-
---- 
+*(previous functionality unchanged)*
