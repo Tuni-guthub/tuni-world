@@ -94,7 +94,7 @@
   let animationId = null;
   let direction = 1;
   let speed = 200;
-  let distance = 0;          // used only for robot movement
+  let distance = 0;
   let beatCount = 0;
   let nextBeatTime = 0;
   let beatStartTime = 0;
@@ -102,7 +102,7 @@
   let muted = false;
   let lives = MAX_LIVES;
   let ctx, beepOsc, beepGain, missOsc, missGain;
-  let score = 0;             // **new score variable**
+  let score = 0;
   const particles = [];
   const originalInfoText = info.querySelector('p').textContent;
   let paused = false;
@@ -151,7 +151,7 @@
     beatCount = 0;
     combo = 0;
     lives = MAX_LIVES;
-    score = 0;                       // reset score
+    score = 0;
     updateComboBadge();
     updateLives();
     beatCounter.textContent = 'Beat: 0';
@@ -193,7 +193,7 @@
     combo++;
     updateComboBadge();
     showComboPopup(combo);
-    const earned = BONUS_POINTS * combo;   // more combo = more points
+    const earned = BONUS_POINTS * combo;
     score += earned;
     scoreDisplay.textContent = 'Score: ' + score;
     showBonusPopup(earned);
@@ -250,23 +250,20 @@
     const delta = (timestamp - (gameLoop.lastTimestamp || timestamp)) / 1000;
     gameLoop.lastTimestamp = timestamp;
 
-    // move robot
     const currentLeft = parseFloat(robot.style.left);
     let newLeft = currentLeft + direction * speed * delta;
     const maxLeft = gameArea.clientWidth - robot.offsetWidth - 10;
     if (newLeft > maxLeft) { newLeft = maxLeft; direction = -1; }
     else if (newLeft < 0) { newLeft = 0; direction = 1; }
     robot.style.left = newLeft + 'px';
-    distance += Math.abs(newLeft - currentLeft); // keep distance for physics only
+    distance += Math.abs(newLeft - currentLeft);
 
-    // particle trail
     const robotRect = robot.getBoundingClientRect();
     const areaRect = gameArea.getBoundingClientRect();
     const px = robotRect.left - areaRect.left + robot.offsetWidth/2 - 3;
     const py = robotRect.top - areaRect.top + robot.offsetHeight/2 - 3;
     createParticle(px, py);
 
-    // beat handling
     if (elapsed >= nextBeatTime) {
       beatCount++;
       beatCounter.textContent = `Beat: ${beatCount}`;
@@ -317,7 +314,7 @@
     cancelAnimationFrame(animationId);
     startBtn.disabled = false;
     pauseBtn.style.display = 'none';
-    const finalScore = score;                     // use the points score
+    const finalScore = score;
     info.querySelector('p').textContent = `Game over! Your score: ${finalScore}`;
     const nameDiv = document.createElement('div');
     const input = document.createElement('input');
