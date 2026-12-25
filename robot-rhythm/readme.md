@@ -19,6 +19,5 @@ A tiny, self‑contained rhythm game. The robot dances across the screen to a be
 - `README.md` – this documentation.
 
 ## Changes
-**Added visual particle effect on successful note hit** – when the robot hits a beat a burst of bright particles appears around it.  
-**Fixed typo in miss handling** – the lives counter now updates correctly.  
+**Added visual particle effect on successful note hit and when submitting a high score** – bright bursts appear around the robot on each hit and a celebratory burst appears over the score board after a score is submitted.  
 *No other functionality was altered.*  
