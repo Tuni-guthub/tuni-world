@@ -255,7 +255,6 @@
     robot.style.left = newLeft + 'px';
     distance += Math.abs(newLeft - currentLeft);
 
-    // trailing particles while moving
     const robotRect = robot.getBoundingClientRect();
     const areaRect = gameArea.getBoundingClientRect();
     const px = robotRect.left - areaRect.left + robot.offsetWidth/2 - 3;
@@ -351,6 +350,8 @@
           const cx = sbRect.left + sbRect.width/2;
           const cy = sbRect.top + sbRect.height/2;
           createBurst(cx, cy);
+          // console message for new high score
+          console.log('New High Score!');
         });
       } else {
         showTop([]);
