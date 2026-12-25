@@ -19,5 +19,5 @@ A tiny, self‑contained rhythm game. The robot dances across the screen to a be
 - `README.md` – this documentation.
 
 ## Changes
-**Added visual particle effect on successful note hit and when submitting a high score** – bright bursts appear around the robot on each hit and a celebratory burst appears over the score board after a score is submitted.  
+**Added console log when a new high score is achieved** – a friendly “New High Score!” message appears in the browser console after a successful score submission.  
 *No other functionality was altered.*  
