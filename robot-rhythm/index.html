@@ -42,7 +42,7 @@
 <body>
 <h1 id="title">Robot Rhythm</h1>
 <p id="beatCounter">Beat: 0</p>
-<p id="scoreDisplay">Score: 0</p>
+<p id="scoreDisplay">Score: 0  (Combo: 0)</p>
 <div id="comboBadge">Combo x1</div>
 <div id="lives">❤️❤️❤️</div>
 <div id="gameArea">
@@ -156,7 +156,7 @@
     updateComboBadge();
     updateLives();
     beatCounter.textContent = 'Beat: 0';
-    scoreDisplay.textContent = 'Score: 0';
+    scoreDisplay.textContent = 'Score: 0  (Combo: 0)';
     arrowPrompt.style.opacity = '0';
   }
 
@@ -197,7 +197,7 @@
     showComboPopup(combo);
     const earned = BONUS_POINTS * combo;
     score += earned;
-    scoreDisplay.textContent = 'Score: ' + score;
+    scoreDisplay.textContent = `Score: ${score}  (Combo: ${combo})`;
     showBonusPopup(earned);
     playBeep();
     flash();
@@ -311,7 +311,7 @@
     cancelAnimationFrame(animationId);
     startBtn.disabled = false;
     pauseBtn.style.display = 'none';
-    const finalScore = maxCombo;
+    const finalScore = score;
     info.querySelector('p').textContent = `Game over! Your best combo: ${maxCombo}`;
     document.body.style.background = '#ff0000';
 
