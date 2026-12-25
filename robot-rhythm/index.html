@@ -226,7 +226,7 @@
     p.style.top = `${y}px`;
     const hue = Math.floor(Math.random()*360);
     p.style.background = `hsl(${hue}, 80%, 60%)`;
-    gameArea.appendChild(p);
+    document.body.appendChild(p);
     setTimeout(() => p.remove(), 800);
   }
 
@@ -255,6 +255,7 @@
     robot.style.left = newLeft + 'px';
     distance += Math.abs(newLeft - currentLeft);
 
+    // trailing particles while moving
     const robotRect = robot.getBoundingClientRect();
     const areaRect = gameArea.getBoundingClientRect();
     const px = robotRect.left - areaRect.left + robot.offsetWidth/2 - 3;
@@ -343,7 +344,14 @@
       const name = input.value.trim().slice(0,16);
       if (!name) return;
       if (window.TuniScores && typeof TuniScores.submit === 'function') {
-        TuniScores.submit(name, finalScore).then(showTop);
+        TuniScores.submit(name, finalScore).then(list => {
+          showTop(list);
+          // particle burst on score submit
+          const sbRect = scoreBoard.getBoundingClientRect();
+          const cx = sbRect.left + sbRect.width/2;
+          const cy = sbRect.top + sbRect.height/2;
+          createBurst(cx, cy);
+        });
       } else {
         showTop([]);
       }
