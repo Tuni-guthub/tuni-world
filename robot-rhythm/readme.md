@@ -19,5 +19,5 @@ A tiny, self‑contained rhythm game. The robot dances across the screen to a be
 - `README.md` – this documentation.
 
 ## Changes
-**Added console log when a new high score is achieved** – a friendly “New High Score!” message appears in the browser console after a successful score submission.  
+**Changed high score text color to gold** – the top‑ten score list items are now displayed in a bright gold color for better visibility.  
 *No other functionality was altered.*  
