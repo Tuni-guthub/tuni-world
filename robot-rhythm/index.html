@@ -8,8 +8,8 @@
   html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#f0f8ff;color:#333;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 0.1s;}
   h1#title{font-size:2.5rem;margin:0.5rem;color:#0097a7;animation:pulse 2s infinite;}
   @keyframes pulse{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:0.8;}100%{transform:scale(1);opacity:1;}}
-  #beatCounter, #scoreDisplay{font-size:1.5rem;margin:0.3rem;color:#d32f2f;}
-  #comboBadge{position:absolute;top:10px;right:10px;background:#ff5722;color:#fff;padding:4px 8px;border-radius:12px;font-weight:bold;font-size:1rem;pointer-events:none;}
+  #beatCounter, #scoreDisplay{font-size:1.5rem;margin:0.3rem;color:#0ff;}
+  #comboBadge{position:absolute;top:10px;right:10px;background:#ff5722;color:#0ff;padding:4px 8px;border-radius:12px;font-weight:bold;font-size:1rem;pointer-events:none;}
   #lives{position:absolute;top:10px;left:10px;font-size:1.5rem;color:#e91e63;}
   #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#e0f7fa;overflow:hidden;border:2px solid #0097a7;border-radius:8px;animation:pulseGlow 3s infinite;}
   @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(0,151,167,0.4);}50%{box-shadow:0 0 15px 5px rgba(0,151,167,0.6);}100%{box-shadow:0 0 0 0 rgba(0,151,167,0.4);}}
@@ -123,7 +123,7 @@
     comboOsc = ctx.createOscillator();
     comboGain = ctx.createGain();
     comboOsc.type = 'sawtooth';
-    comboOsc.frequency.value = 220; // lower pitch for break
+    comboOsc.frequency.value = 220;
     comboGain.gain.value = 0;
     comboOsc.connect(comboGain).connect(ctx.destination);
     comboOsc.start();
