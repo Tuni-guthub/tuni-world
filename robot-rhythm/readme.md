@@ -1,23 +1,10 @@
 # Robot Rhythm
 
-A tiny, self‑contained rhythm game. The robot dances across the screen to a beat. Tap or press any key in time with the flashing arrow to keep the robot moving and earn points.
-
-## How to Play
-1. Press **Start Game** (or tap anywhere).  
-2. When the arrow flashes, tap the screen or press any key within half a second.  
-3. Each successful hit increases your **combo** – shown in the orange badge at the top‑right.  
-4. Missing a beat loses a life (three hearts). The game ends after 10 seconds or when lives run out.  
-5. After the game you can enter a name (max 16 characters) and submit your **best combo**. The top ten combos are displayed.
-
-## Controls
-- **Touch** or **any keyboard key** for hits.  
-- **Pause** button to pause/resume.  
-- **Sound** toggle to mute/unmute.
-
-## Files
-- `index.html` – all HTML, CSS and JavaScript (no external resources).  
-- `README.md` – this documentation.
+A fun rhythm game where a little robot dances to the beat.  
+The game runs as a single static web page (HTML, CSS, JavaScript) and works on both touch devices and keyboards. It uses the provided `window.TuniScores` helper to submit and display high scores.
 
 ## Changes
-**Changed high score text color to gold** – the top‑ten score list items are now displayed in a bright gold color for better visibility.  
-*No other functionality was altered.*  
+- **Background color changed to dark gray** for a sleek look while keeping bright UI colours.
+- Updated all references to the original light background (`#f0f8ff`) to the new dark gray (`#222222`).
+
+The rest of the game logic, controls, and UI remain unchanged.
