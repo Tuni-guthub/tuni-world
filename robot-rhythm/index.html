@@ -102,7 +102,7 @@
   let maxCombo = 0;
   let muted = false;
   let lives = MAX_LIVES;
-  let ctx, beepOsc, beepGain, missOsc, missGain;
+  let ctx, beepOsc, beepGain, comboOsc, comboGain;
   let score = 0;
   const originalInfoText = info.querySelector('p').textContent;
   let paused = false;
@@ -111,6 +111,7 @@
 
   function initAudio() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
+    // hit beep
     beepOsc = ctx.createOscillator();
     beepGain = ctx.createGain();
     beepOsc.type = 'square';
@@ -118,13 +119,14 @@
     beepGain.gain.value = 0;
     beepOsc.connect(beepGain).connect(ctx.destination);
     beepOsc.start();
-    missOsc = ctx.createOscillator();
-    missGain = ctx.createGain();
-    missOsc.type = 'sine';
-    missOsc.frequency.value = 220;
-    missGain.gain.value = 0;
-    missOsc.connect(missGain).connect(ctx.destination);
-    missOsc.start();
+    // combo break sound
+    comboOsc = ctx.createOscillator();
+    comboGain = ctx.createGain();
+    comboOsc.type = 'sawtooth';
+    comboOsc.frequency.value = 220; // lower pitch for break
+    comboGain.gain.value = 0;
+    comboOsc.connect(comboGain).connect(ctx.destination);
+    comboOsc.start();
   }
 
   function playBeep() {
@@ -136,13 +138,13 @@
     beepGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
   }
 
-  function playMissSound() {
+  function playComboBreak() {
     if (muted) return;
     if (ctx.state === 'suspended') ctx.resume();
-    missGain.gain.cancelScheduledValues(ctx.currentTime);
-    missGain.gain.setValueAtTime(0, ctx.currentTime);
-    missGain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 0.01);
-    missGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+    comboGain.gain.cancelScheduledValues(ctx.currentTime);
+    comboGain.gain.setValueAtTime(0, ctx.currentTime);
+    comboGain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 0.01);
+    comboGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
   }
 
   function resetRobot() {
@@ -216,7 +218,7 @@
     lives -= MISS_HEALTH_LOSS;
     updateLives();
     if (lives <= 0) endGame();
-    playMissSound();
+    playComboBreak();
   }
 
   function createParticle(x, y) {
@@ -349,7 +351,6 @@
           const cx = sbRect.left + sbRect.width/2;
           const cy = sbRect.top + sbRect.height/2;
           createBurst(cx, cy);
-          console.log('New High Score!');
         });
       } else {
         showTop([]);
