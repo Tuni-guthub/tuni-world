@@ -5,24 +5,24 @@
 <title>Robot Rhythm</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#f0f8ff;color:#333;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 0.1s;}
-  h1#title{font-size:2.5rem;margin:0.5rem;color:#0097a7;animation:pulse 2s infinite;}
+  html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#222222;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 0.1s;}
+  h1#title{font-size:2.5rem;margin:0.5rem;color:#00e5ff;animation:pulse 2s infinite;}
   @keyframes pulse{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:0.8;}100%{transform:scale(1);opacity:1;}}
   #beatCounter, #scoreDisplay{font-size:1.5rem;margin:0.3rem;color:#0ff;}
   #comboBadge{position:absolute;top:10px;right:10px;background:#ff5722;color:#0ff;padding:4px 8px;border-radius:12px;font-weight:bold;font-size:1rem;pointer-events:none;}
   #lives{position:absolute;top:10px;left:10px;font-size:1.5rem;color:#e91e63;}
-  #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#e0f7fa;overflow:hidden;border:2px solid #0097a7;border-radius:8px;animation:pulseGlow 3s infinite;}
-  @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(0,151,167,0.4);}50%{box-shadow:0 0 15px 5px rgba(0,151,167,0.6);}100%{box-shadow:0 0 0 0 rgba(0,151,167,0.4);}}
+  #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#444;overflow:hidden;border:2px solid #00e5ff;border-radius:8px;animation:pulseGlow 3s infinite;}
+  @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(0,229,255,0.4);}50%{box-shadow:0 0 15px 5px rgba(0,229,255,0.6);}100%{box-shadow:0 0 0 0 rgba(0,229,255,0.4);}}
   #robot{position:absolute;bottom:10px;left:0;width:60px;height:60px;background:#ffeb3b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;user-select:none;}
   #arrowPrompt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:4rem;color:#ff5722;pointer-events:none;opacity:0;animation:blink 1s infinite;}
   @keyframes blink{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
   #info{margin-top:1rem;text-align:center;}
-  #scoreBoard{margin-top:1rem;width:90%;max-width:400px;background:#fff;border:1px solid #ccc;padding:0.5rem;border-radius:4px;display:none;}
-  #scoreBoard h2{margin:0 0 0.5rem 0;font-size:1.2rem;}
+  #scoreBoard{margin-top:1rem;width:90%;max-width:400px;background:#555;border:1px solid #777;padding:0.5rem;border-radius:4px;display:none;}
+  #scoreBoard h2{margin:0 0 0.5rem 0;font-size:1.2rem;color:#fff;}
   #scoreBoard ul{list-style:none;padding:0;margin:0;}
-  #scoreBoard li{padding:0.2rem 0;color:gold;}
-  button{padding:0.5rem 1rem;font-size:1rem;background:#0097a7;color:#fff;border:none;border-radius:4px;cursor:pointer;margin:0.3rem;}
-  button:active{background:#00796b;}
+  #scoreBoard li{padding:0.2rem 0;color:#ff0;}
+  button{padding:0.5rem 1rem;font-size:1rem;background:#00e5ff;color:#222;border:none;border-radius:4px;cursor:pointer;margin:0.3rem;}
+  button:active{background:#0097a7;}
   #nameInput{margin-top:0.5rem;padding:0.3rem;font-size:1rem;width:80%;max-width:200px;}
   #submitScore{margin-top:0.5rem;padding:0.4rem 0.8rem;font-size:1rem;background:#4caf50;color:#fff;border:none;border-radius:4px;cursor:pointer;}
   #submitScore:active{background:#388e3c;}
@@ -36,7 +36,7 @@
   .note{position:absolute;bottom:-30px;left:20%;font-size:2rem;color:#ff4081;pointer-events:none;animation:floatNote 4s linear infinite;}
   @keyframes floatNote{0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:1;}100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}}
   .hitFlash{animation:hitFlashAnim 0.2s forwards;}
-  @keyframes hitFlashAnim{0%{background:#ffeb3b;}100%{background:#e0f7fa;}}
+  @keyframes hitFlashAnim{0%{background:#ffeb3b;}100%{background:#444;}}
 </style>
 </head>
 <body>
@@ -111,7 +111,6 @@
 
   function initAudio() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    // hit beep
     beepOsc = ctx.createOscillator();
     beepGain = ctx.createGain();
     beepOsc.type = 'square';
@@ -119,7 +118,6 @@
     beepGain.gain.value = 0;
     beepOsc.connect(beepGain).connect(ctx.destination);
     beepOsc.start();
-    // combo break sound
     comboOsc = ctx.createOscillator();
     comboGain = ctx.createGain();
     comboOsc.type = 'sawtooth';
@@ -169,7 +167,7 @@
   function flash() {
     const colors = ['#ffeb3b','#ff5722','#4caf50','#2196f3','#9c27b0'];
     document.body.style.background = colors[Math.floor(Math.random()*colors.length)];
-    setTimeout(() => { document.body.style.background = '#f0f8ff'; }, 100);
+    setTimeout(() => { document.body.style.background = '#222222'; }, 100);
   }
 
   function showComboPopup(value) {
@@ -315,7 +313,7 @@
     pauseBtn.style.display = 'none';
     const finalScore = score;
     info.querySelector('p').textContent = `Game over! Your best combo: ${maxCombo}`;
-    document.body.style.background = '#ff0000';
+    document.body.style.background = '#880000';
 
     const nameDiv = document.createElement('div');
     const input = document.createElement('input');
@@ -377,7 +375,7 @@
       info.querySelector('p').textContent = originalInfoText;
       scoreBoard.style.display = 'none';
       topList.innerHTML = '';
-      document.body.style.background = '#f0f8ff';
+      document.body.style.background = '#222222';
       cleanupPostGame();
     }
   }
