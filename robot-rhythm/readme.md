@@ -9,5 +9,6 @@ The game runs as a single static web page (HTML, CSS, JavaScript) and works on b
 - **Added a “How to Play” box** displayed before the game starts, describing the goal and controls for both phones (tap the big button) and computers (any key or mouse click).
 - **Added a large on‑screen tap button** so touch users have a clear target to press.
 - Minor layout tweaks to keep everything visible on a 360 px wide phone screen.
+- **Added a confetti effect** that flashes bright colors and drops when a new high score is achieved.
 
 The rest of the game logic, controls, and UI remain unchanged.
