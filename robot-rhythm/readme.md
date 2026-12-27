@@ -4,7 +4,9 @@ A fun rhythm game where a little robot dances to the beat.
 The game runs as a single static web page (HTML, CSS, JavaScript) and works on both touch devices and keyboards. It uses the provided `window.TuniScores` helper to submit and display high scores.
 
 ## Changes
-- **Background color changed to dark gray** for a sleek look while keeping bright UI colours.
-- Updated all references to the original light background (`#f0f8ff`) to the new dark gray (`#222222`).
+- **Added a Game Over screen** that shows the final score, lets the player enter a name, submit the score, view the top ten, and restart or return to the menu.
+- **Added a “How to Play” box** displayed before the game starts, describing the goal and controls for both phones (tap the big button) and computers (any key or mouse click).
+- **Added a large on‑screen tap button** so touch users have a clear target to press.
+- Minor layout tweaks to keep everything visible on a 360 px wide phone screen.
 
 The rest of the game logic, controls, and UI remain unchanged.
