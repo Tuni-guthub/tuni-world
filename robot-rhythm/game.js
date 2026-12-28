@@ -18,6 +18,7 @@
   const difficultySelect = document.getElementById('difficulty');
   const howto = document.getElementById('howto');
   const progressFill = document.getElementById('progressFill');
+  const hitFlashOverlay = document.getElementById('hitFlashOverlay');
 
   const GAME_TIME = 10000;
   const HIT_WINDOW = 500;
@@ -119,6 +120,13 @@
     setTimeout(() => { document.body.style.background = '#222222'; }, 100);
   }
 
+  function triggerHitBeatFlash() {
+    if (!hitFlashOverlay) return;
+    hitFlashOverlay.classList.remove('flashActive');
+    void hitFlashOverlay.offsetWidth;
+    hitFlashOverlay.classList.add('flashActive');
+  }
+
   function showComboPopup(v) {
     const p = document.createElement('div');
     p.className = 'comboPopup';
@@ -150,6 +158,7 @@
     showBonusPopup(earned);
     playBeep();
     flash();
+    triggerHitBeatFlash();
     gameArea.classList.add('hitFlash');
     setTimeout(() => gameArea.classList.remove('hitFlash'), 200);
 
