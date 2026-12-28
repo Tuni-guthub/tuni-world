@@ -3,12 +3,13 @@
 A fun rhythm web game where a little robot dances to the beat! Plays directly in your browser on phone or computer.
 
 ## Changes
+- Added a visual beat flash overlay and ripple effect that triggers inside the play area whenever a beat is successfully hit.
 - Added touch screen controls: a big on-screen "TAP TO BEAT!" button and tap zone for phone players, ensuring smooth response on touch screens without duplicate inputs.
 - Updated the "How to Play" section to clearly explain controls for both phones (tapping the on-screen button or box) and computers (pressing keys or clicking).
 - Re-organized top layout so title, hearts, combo badge, and scores each have dedicated space without overlapping on 360px phone screens.
 
 ## Features
 - On-screen touch buttons for mobile screens and full keyboard/mouse support for computers.
-- Beat feedback with visual popups, combo counters, animated robot, and audio beat sounds.
+- Beat feedback with visual popups, combo counters, beat flash visual effects, animated robot, and audio beat sounds.
 - Difficulty settings (Easy, Medium, Hard).
 - High score submission with leaderboard support.
