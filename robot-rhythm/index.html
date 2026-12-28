@@ -5,64 +5,118 @@
 <title>Robot Rhythm</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#222;color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-x:hidden;}
-  h1#title{font-size:2.5rem;margin:0.5rem;color:#00e5ff;animation:pulse 2s infinite;}
-  @keyframes pulse{0%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:0.8;}100%{transform:scale(1);opacity:1;}}
-  #beatCounter, #scoreDisplay, #highScore{font-size:1.5rem;margin:0.3rem;color:#0ff;}
-  #comboBadge{position:absolute;top:10px;right:10px;background:#ff5722;color:#0ff;padding:4px 8px;border-radius:12px;font-weight:bold;font-size:1rem;pointer-events:none;}
-  #lives{position:absolute;top:10px;left:10px;font-size:1.5rem;color:#e91e63;}
-  #progressBar{width:90%;max-width:400px;height:8px;background:#444;border-radius:4px;margin-top:0.5rem;overflow:hidden;}
-  #progressFill{height:100%;background:#00e5ff;width:0%;transition:width 0.2s;}
-  #gameArea{position:relative;width:100%;height:70vh;max-height:500px;background:#444;overflow:hidden;border:2px solid #00e5ff;border-radius:8px;animation:pulseGlow 3s infinite;display:flex;align-items:center;justify-content:center;}
-  @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(0,229,255,0.4);}50%{box-shadow:0 0 15px 5px rgba(0,229,255,0.6);}100%{box-shadow:0 0 0 0 rgba(0,229,255,0.4);}}
-  #robot{position:absolute;bottom:10px;left:0;width:60px;height:60px;background:#ffeb3b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;user-select:none;}
-  #arrowPrompt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:4rem;color:#ff5722;pointer-events:none;opacity:0;animation:blink 1s infinite;}
-  @keyframes blink{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
-  #info{margin-top:1rem;text-align:center;width:90%;max-width:400px;}
-  #scoreBoard{margin-top:1rem;width:90%;max-width:400px;background:#555;border:1px solid #777;padding:0.5rem;border-radius:4px;display:none;}
-  #scoreBoard h2{margin:0 0 0.5rem 0;font-size:1.2rem;color:#fff;}
-  #scoreBoard ul{list-style:none;padding:0;margin:0;}
-  #scoreBoard li{padding:0.2rem 0;color:#ff0;}
-  button{padding:0.5rem 1rem;font-size:1rem;background:#00e5ff;color:#222;border:none;border-radius:4px;cursor:pointer;margin:0.3rem;}
-  button:active{background:#0097a7;}
-  #nameInput{margin-top:0.5rem;padding:0.3rem;font-size:1rem;width:80%;max-width:200px;}
-  #submitScore{margin-top:0.5rem;padding:0.4rem 0.8rem;font-size:1rem;background:#4caf50;color:#fff;border:none;border-radius:4px;cursor:pointer;}
-  #submitScore:active{background:#388e3c;}
-  .comboPopup,.bonusPopup{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.9);color:#000;font-weight:bold;padding:4px 8px;border-radius:4px;pointer-events:none;animation:pop 0.8s forwards;}
-  .bonusPopup{bottom:120px;background:rgba(255,215,0,0.9);}
-  @keyframes pop{0%{opacity:0;transform:translate(-50%,-20px) scale(0.8);}50%{opacity:1;transform:translate(-50%,-20px) scale(1.1);}100%{opacity:0;transform:translate(-50%,-20px) scale(1);}}
-  #soundToggle{background:#ff9800;}
-  #soundToggle:active{background:#fb8c00;}
-  .particle{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:fade 0.8s forwards;}
-  @keyframes fade{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(0.5);}}
-  .note{position:absolute;bottom:-30px;left:20%;font-size:2rem;color:#ff4081;pointer-events:none;animation:floatNote 4s linear infinite;}
-  @keyframes floatNote{0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:1;}100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}}
-  .hitFlash{animation:hitFlashAnim 0.2s forwards;}
-  @keyframes hitFlashAnim{0%{background:#ffeb3b;}100%{background:#444;}}
-  #howto{background:#333;padding:0.8rem;margin:0.5rem;width:90%;max-width:380px;border-radius:6px;color:#fff;text-align:left;}
-  #tapArea{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;cursor:pointer;user-select:none;}
-  .confetti{position:absolute;pointer-events:none;animation:confettiFall 2s linear forwards;}
-  @keyframes confettiFall{0%{transform:translateY(-100px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 8px;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #222;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: hidden;
+  }
+  #topBar {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+  }
+  #lives { font-size: 1.4rem; color: #e91e63; }
+  #comboBadge { background: #ff5722; color: #fff; padding: 4px 10px; border-radius: 12px; font-weight: bold; font-size: 0.9rem; }
+  h1#title { font-size: 1.8rem; margin: 0.2rem 0; color: #00e5ff; text-align: center; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.04);} 100%{transform:scale(1);} }
+  #statsBar {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.95rem;
+    color: #0ff;
+    margin: 0.2rem 0;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #progressBar { width: 100%; max-width: 380px; height: 8px; background: #444; border-radius: 4px; margin: 0.3rem 0; overflow: hidden; }
+  #progressFill { height: 100%; background: #00e5ff; width: 0%; transition: width 0.2s; }
+  #gameArea {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    height: 200px;
+    background: #333;
+    overflow: hidden;
+    border: 2px solid #00e5ff;
+    border-radius: 10px;
+    animation: pulseGlow 3s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  @keyframes pulseGlow { 0%{box-shadow:0 0 0 0 rgba(0,229,255,0.4);} 50%{box-shadow:0 0 12px 3px rgba(0,229,255,0.6);} 100%{box-shadow:0 0 0 0 rgba(0,229,255,0.4);} }
+  #robot { position: absolute; bottom: 10px; left: 0; width: 50px; height: 50px; background: #ffeb3b; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; user-select: none; }
+  #arrowPrompt { position: absolute; top: 40%; left: 50%; transform: translate(-50%,-50%); font-size: 3.5rem; color: #ff5722; pointer-events: none; opacity: 0; transition: opacity 0.1s; }
+  #tapBtn {
+    width: 100%;
+    max-width: 380px;
+    height: 56px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    background: #ff4081;
+    color: #fff;
+    border: 3px solid #ffeb3b;
+    border-radius: 10px;
+    margin: 0.4rem 0;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 64, 129, 0.4);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #tapBtn:active { transform: scale(0.96); background: #e91e63; }
+  #howto { background: #333; padding: 0.8rem; margin: 0.4rem 0; width: 100%; max-width: 380px; border-radius: 8px; color: #fff; text-align: left; border: 1px solid #555; }
+  #info { margin-top: 0.4rem; text-align: center; width: 100%; max-width: 380px; }
+  #scoreBoard { margin-top: 0.8rem; width: 100%; max-width: 380px; background: #333; border: 1px solid #777; padding: 0.6rem; border-radius: 6px; display: none; }
+  #scoreBoard h2 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #fff; }
+  #scoreBoard ul { list-style: none; padding: 0; margin: 0; }
+  #scoreBoard li { padding: 0.2rem 0; color: #ff0; font-size: 0.95rem; }
+  button.action-btn { padding: 0.5rem 1rem; font-size: 1rem; background: #00e5ff; color: #222; border: none; border-radius: 6px; cursor: pointer; margin: 0.3rem; font-weight: bold; }
+  button.action-btn:active { background: #0097a7; }
+  #soundToggle { background: #ff9800; color: #fff; }
+  #nameInput { margin-top: 0.5rem; padding: 0.4rem; font-size: 1rem; width: 80%; max-width: 220px; border-radius: 4px; border: 1px solid #ccc; }
+  #submitScore { margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 1rem; background: #4caf50; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+  .comboPopup,.bonusPopup { position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); color: #000; font-weight: bold; padding: 4px 10px; border-radius: 6px; pointer-events: none; animation: pop 0.8s forwards; font-size: 0.9rem; }
+  .bonusPopup { bottom: 110px; background: rgba(255,215,0,0.95); }
+  @keyframes pop { 0%{opacity:0;transform:translate(-50%,-10px) scale(0.8);} 50%{opacity:1;transform:translate(-50%,-10px) scale(1.1);} 100%{opacity:0;transform:translate(-50%,-10px) scale(1);} }
+  .particle { position: absolute; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; animation: fade 0.8s forwards; }
+  @keyframes fade { 0%{opacity:1;transform:scale(1);} 100%{opacity:0;transform:scale(0.5);} }
+  .note { position: absolute; bottom: -30px; left: 20%; font-size: 2rem; color: #ff4081; pointer-events: none; animation: floatNote 4s linear infinite; }
+  @keyframes floatNote { 0%{transform:translateY(0) rotate(0deg);opacity:0;} 10%{opacity:1;} 100%{transform:translateY(-120vh) rotate(360deg);opacity:0;} }
+  .hitFlash { animation: hitFlashAnim 0.2s forwards; }
+  @keyframes hitFlashAnim { 0%{background:#ffeb3b;} 100%{background:#333;} }
 </style>
 </head>
 <body>
-<h1 id="title">Robot Rhythm</h1>
 
-<div id="howto">
-  <strong>How to Play</strong><br>
-  Goal: Keep the robot moving by tapping (phone) or pressing any key / clicking (computer) on each beat.<br>
-  <ul style="margin:0.5rem 0 0 1rem;padding:0;">
-    <li>Tap the big button or press any key when the arrow appears.</li>
-    <li>Missed beats lose a heart. Lose all hearts → Game Over.</li>
-    <li>Higher combo = more points.</li>
-  </ul>
+<div id="topBar">
+  <div id="lives">❤️❤️❤️</div>
+  <div id="comboBadge">Combo x1</div>
 </div>
 
-<p id="beatCounter">Beat: 0</p>
-<p id="scoreDisplay">Score: 0  (Combo: 0)</p>
-<p id="highScore">High Score: 0</p>
-<div id="comboBadge">Combo x1</div>
-<div id="lives">❤️❤️❤️</div>
+<h1 id="title">Robot Rhythm</h1>
+
+<div id="statsBar">
+  <span id="beatCounter">Beat: 0</span>
+  <span id="scoreDisplay">Score: 0</span>
+  <span id="highScore">High Score: 0</span>
+</div>
 
 <div id="progressBar"><div id="progressFill"></div></div>
 
@@ -70,11 +124,22 @@
   <div id="robot">🤖</div>
   <div id="arrowPrompt">⬆️</div>
   <div class="note">♪</div>
-  <div id="tapArea">Tap!</div>
+</div>
+
+<button id="tapBtn">TAP TO BEAT! 🎵</button>
+
+<div id="howto">
+  <strong>How to Play</strong>
+  <p style="margin:0.4rem 0 0.2rem 0;">Goal: Keep the robot dancing by hitting the beat!</p>
+  <ul style="margin:0.2rem 0 0 1.2rem;padding:0;">
+    <li><strong>Phones:</strong> Tap the big "TAP TO BEAT!" button or tap the game box when the arrow glows.</li>
+    <li><strong>Computers:</strong> Press any key or click with your mouse on the beat.</li>
+    <li>Timing is key! Miss beats to lose hearts. Lose 3 hearts = Game Over.</li>
+  </ul>
 </div>
 
 <div id="info">
-  <p>Tap / press any key to start. The robot will dance for 10 seconds. Try to keep it moving!</p>
+  <p id="infoText">Tap or press Start Game to begin! The robot dances for 10 seconds.</p>
   <label for="difficulty">Difficulty: </label>
   <select id="difficulty">
     <option value="1200">Easy</option>
@@ -82,9 +147,9 @@
     <option value="800">Hard</option>
   </select>
   <br><br>
-  <button id="startBtn">Start Game</button>
-  <button id="pauseBtn" style="display:none;">⏸ Pause</button>
-  <button id="soundToggle">Sound: On</button>
+  <button id="startBtn" class="action-btn">Start Game</button>
+  <button id="pauseBtn" class="action-btn" style="display:none;">⏸ Pause</button>
+  <button id="soundToggle" class="action-btn">Sound: On</button>
 </div>
 
 <div id="scoreBoard">
