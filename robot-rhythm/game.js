@@ -3,6 +3,7 @@
   const gameArea = document.getElementById('gameArea');
   const tapBtn = document.getElementById('tapBtn');
   const startBtn = document.getElementById('startBtn');
+  const restartBtn = document.getElementById('restartBtn');
   const pauseBtn = document.getElementById('pauseBtn');
   const info = document.getElementById('info');
   const infoText = document.getElementById('infoText');
@@ -233,7 +234,21 @@
     }
   }
 
+  function resetPostGameUI() {
+    const submitContainer = document.getElementById('scoreSubmitContainer');
+    if (submitContainer) submitContainer.remove();
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) backBtn.remove();
+    const endRestartBtn = document.getElementById('endRestartBtn');
+    if (endRestartBtn) endRestartBtn.remove();
+    scoreBoard.style.display = 'none';
+    topList.innerHTML = '';
+    document.body.style.background = '#222222';
+  }
+
   function startGame() {
+    if (animationId) cancelAnimationFrame(animationId);
+    resetPostGameUI();
     ensureAudio();
     resetRobot();
     gameRunning = true;
@@ -248,6 +263,11 @@
     gameLoop.lastTimestamp = null;
     nextBeatTime = parseInt(difficultySelect.value);
     animationId = requestAnimationFrame(gameLoop);
+  }
+
+  function restartGame() {
+    if (animationId) cancelAnimationFrame(animationId);
+    startGame();
   }
 
   function togglePause() {
@@ -297,14 +317,14 @@
     back.textContent = 'Back to Menu';
     back.style.marginTop = '0.5rem';
 
-    const restart = document.createElement('button');
-    restart.id = 'restartBtn';
-    restart.className = 'action-btn';
-    restart.textContent = 'Play Again';
-    restart.style.marginTop = '0.5rem';
+    const endRestart = document.createElement('button');
+    endRestart.id = 'endRestartBtn';
+    endRestart.className = 'action-btn';
+    endRestart.textContent = 'Play Again';
+    endRestart.style.marginTop = '0.5rem';
 
     info.appendChild(back);
-    info.appendChild(restart);
+    info.appendChild(endRestart);
 
     submit.addEventListener('click', () => {
       const name = input.value.trim().slice(0, 16) || 'RobotFan';
@@ -319,19 +339,12 @@
       container.remove();
     });
 
-    back.addEventListener('click', () => { resetPostGame(); });
-    restart.addEventListener('click', () => { resetPostGame(); startGame(); });
-
-    function resetPostGame() {
+    back.addEventListener('click', () => {
       infoText.textContent = originalInfoText;
-      scoreBoard.style.display = 'none';
-      topList.innerHTML = '';
-      document.body.style.background = '#222222';
       howto.style.display = 'block';
-      if (document.getElementById('scoreSubmitContainer')) document.getElementById('scoreSubmitContainer').remove();
-      back.remove();
-      restart.remove();
-    }
+      resetPostGameUI();
+    });
+    endRestart.addEventListener('click', () => { startGame(); });
   }
 
   function showTop(list) {
@@ -369,7 +382,7 @@
     if (e) {
       if (e.type === 'keydown' && e.repeat) return;
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
-      if (e.target === startBtn || e.target === pauseBtn || e.target === soundToggle) return;
+      if (e.target === startBtn || e.target === restartBtn || e.target === pauseBtn || e.target === soundToggle) return;
     }
 
     const now = performance.now();
@@ -398,6 +411,7 @@
   }
 
   startBtn.addEventListener('click', startGame);
+  restartBtn.addEventListener('click', restartGame);
   pauseBtn.addEventListener('click', togglePause);
   soundToggle.addEventListener('click', toggleSound);
 
