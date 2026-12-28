@@ -14,6 +14,7 @@
   const arrowPrompt = document.getElementById('arrowPrompt');
   const soundToggle = document.getElementById('soundToggle');
   const comboBadge = document.getElementById('comboBadge');
+  const floatingCombo = document.getElementById('floatingCombo');
   const livesDisplay = document.getElementById('lives');
   const difficultySelect = document.getElementById('difficulty');
   const howto = document.getElementById('howto');
@@ -145,6 +146,9 @@
 
   function updateComboBadge() {
     comboBadge.textContent = `Combo x${Math.max(1, combo)}`;
+    if (floatingCombo) {
+      floatingCombo.textContent = `🔥 Streak: ${combo}`;
+    }
   }
 
   function registerHit() {
