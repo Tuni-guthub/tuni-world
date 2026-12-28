@@ -121,12 +121,15 @@
   #tapBtn:active { transform: scale(0.96); background: #e91e63; }
   #howto { background: #333; padding: 0.8rem; margin: 0.4rem 0; width: 100%; max-width: 380px; border-radius: 8px; color: #fff; text-align: left; border: 1px solid #555; }
   #info { margin-top: 0.4rem; text-align: center; width: 100%; max-width: 380px; }
+  #controlsRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 0.4rem; }
   #scoreBoard { margin-top: 0.8rem; width: 100%; max-width: 380px; background: #333; border: 1px solid #777; padding: 0.6rem; border-radius: 6px; display: none; }
   #scoreBoard h2 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #fff; }
   #scoreBoard ul { list-style: none; padding: 0; margin: 0; }
   #scoreBoard li { padding: 0.2rem 0; color: #ff0; font-size: 0.95rem; }
-  button.action-btn { padding: 0.5rem 1rem; font-size: 1rem; background: #00e5ff; color: #222; border: none; border-radius: 6px; cursor: pointer; margin: 0.3rem; font-weight: bold; }
+  button.action-btn { padding: 0.5rem 0.8rem; font-size: 0.95rem; background: #00e5ff; color: #222; border: none; border-radius: 6px; cursor: pointer; margin: 0.2rem; font-weight: bold; }
   button.action-btn:active { background: #0097a7; }
+  #restartBtn { background: #ff5722; color: #fff; }
+  #restartBtn:active { background: #d84315; }
   #soundToggle { background: #ff9800; color: #fff; }
   #nameInput { margin-top: 0.5rem; padding: 0.4rem; font-size: 1rem; width: 80%; max-width: 220px; border-radius: 4px; border: 1px solid #ccc; }
   #submitScore { margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 1rem; background: #4caf50; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
@@ -186,10 +189,12 @@
     <option value="1000" selected>Medium</option>
     <option value="800">Hard</option>
   </select>
-  <br><br>
-  <button id="startBtn" class="action-btn">Start Game</button>
-  <button id="pauseBtn" class="action-btn" style="display:none;">⏸ Pause</button>
-  <button id="soundToggle" class="action-btn">Sound: On</button>
+  <div id="controlsRow">
+    <button id="startBtn" class="action-btn">Start Game</button>
+    <button id="restartBtn" class="action-btn">🔄 Restart</button>
+    <button id="pauseBtn" class="action-btn" style="display:none;">⏸ Pause</button>
+    <button id="soundToggle" class="action-btn">Sound: On</button>
+  </div>
 </div>
 
 <div id="scoreBoard">
