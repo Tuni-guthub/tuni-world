@@ -49,7 +49,6 @@
   let gameRunning = false;
   let lastInputTime = 0;
 
-  // Local high score tracking variable with safe localStorage persistence fallback
   let localHighScore = 0;
   try {
     const saved = localStorage.getItem('robot_rhythm_highscore');
@@ -429,7 +428,13 @@
 
   function toggleSound() {
     muted = !muted;
-    soundToggle.textContent = `Sound: ${muted ? 'Off' : 'On'}`;
+    if (muted) {
+      soundToggle.textContent = '🔇 Sound: Off';
+      soundToggle.classList.add('muted');
+    } else {
+      soundToggle.textContent = '🔊 Sound: On';
+      soundToggle.classList.remove('muted');
+    }
   }
 
   startBtn.addEventListener('click', startGame);
