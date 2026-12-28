@@ -3,6 +3,7 @@
 A fun rhythm web game where a little robot dances to the beat! Plays directly in your browser on phone or computer.
 
 ## Changes
+- Added a sound effect mute toggle button to the screen (🔊 Sound: On / 🔇 Sound: Off) to easily mute and unmute audio during gameplay.
 - Added a high score tracking variable stored in local storage (with safe fallback) to keep track of the best score across games.
 - Added a basic restart button element to the screen so players can restart the game at any time.
 - Added a simple floating text element inside the play area to display the active combo streak with a gentle floating animation.
@@ -12,6 +13,7 @@ A fun rhythm web game where a little robot dances to the beat! Plays directly in
 - Re-organized top layout so title, hearts, combo badge, and scores each have dedicated space without overlapping on 360px phone screens.
 
 ## Features
+- Sound effect mute toggle button to easily turn sound effects on or off.
 - On-screen touch buttons for mobile screens and full keyboard/mouse support for computers.
 - Quick restart button to reset and start a fresh rhythm game immediately.
 - Beat feedback with visual popups, combo counters, floating streak indicators, beat flash visual effects, animated robot, and audio beat sounds.
