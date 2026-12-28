@@ -49,6 +49,27 @@
   let gameRunning = false;
   let lastInputTime = 0;
 
+  // Local high score tracking variable with safe localStorage persistence fallback
+  let localHighScore = 0;
+  try {
+    const saved = localStorage.getItem('robot_rhythm_highscore');
+    if (saved !== null) {
+      localHighScore = parseInt(saved, 10) || 0;
+    }
+  } catch (e) {}
+
+  function setLocalHighScore(val) {
+    if (val > localHighScore) {
+      localHighScore = val;
+      try {
+        localStorage.setItem('robot_rhythm_highscore', localHighScore.toString());
+      } catch (e) {}
+    }
+    highScoreEl.textContent = `High Score: ${localHighScore}`;
+  }
+
+  setLocalHighScore(localHighScore);
+
   function initAudio() {
     if (ctx) return;
     try {
@@ -291,6 +312,7 @@
     startBtn.disabled = false;
     pauseBtn.style.display = 'none';
     const finalScore = score;
+    setLocalHighScore(finalScore);
     infoText.textContent = `Game Over! Score: ${finalScore} – Best Combo: ${maxCombo}`;
     document.body.style.background = '#4a0d0d';
     setTimeout(() => { document.body.style.background = '#222222'; }, 1000);
@@ -366,13 +388,13 @@
 
   function updateHighScore(list) {
     if (!list || list.length === 0) return;
-    highScoreEl.textContent = `High Score: ${list[0].score}`;
+    setLocalHighScore(list[0].score);
   }
 
   function fetchInitialHighScore() {
     if (window.TuniScores && typeof window.TuniScores.top === 'function') {
       window.TuniScores.top().then(list => {
-        if (list && list.length) highScoreEl.textContent = `High Score: ${list[0].score}`;
+        if (list && list.length) setLocalHighScore(list[0].score);
       }).catch(() => {});
     }
   }
