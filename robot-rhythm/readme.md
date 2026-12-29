@@ -3,6 +3,7 @@
 A fun rhythm web game where a little robot dances to the beat! Plays directly in your browser on phone or computer.
 
 ## Changes
+- Added a song title header element at the top of the game screen (🎵 Track: Robo-Boogie Bounce).
 - Added a basic score multiplier text display element to show the active score multiplier during gameplay (e.g. Multiplier: 1x, 2x, 3x).
 - Added a sound effect mute toggle button to the screen (🔊 Sound: On / 🔇 Sound: Off) to easily mute and unmute audio during gameplay.
 - Added a high score tracking system to keep track of the best score across games.
@@ -14,6 +15,7 @@ A fun rhythm web game where a little robot dances to the beat! Plays directly in
 - Re-organized top layout so title, hearts, combo badge, and scores each have dedicated space without overlapping on 360px phone screens.
 
 ## Features
+- Song title header displayed at the top of the screen.
 - Dynamic score multiplier display that increases with combo streaks.
 - Sound effect mute toggle button to easily turn sound effects on or off.
 - On-screen touch buttons for mobile screens and full keyboard/mouse support for computers.
