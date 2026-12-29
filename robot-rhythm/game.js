@@ -10,6 +10,7 @@
   const scoreBoard = document.getElementById('scoreBoard');
   const topList = document.getElementById('topList');
   const beatCounter = document.getElementById('beatCounter');
+  const multiplierDisplay = document.getElementById('multiplierDisplay');
   const scoreDisplay = document.getElementById('scoreDisplay');
   const highScoreEl = document.getElementById('highScore');
   const arrowPrompt = document.getElementById('arrowPrompt');
@@ -24,7 +25,7 @@
 
   const GAME_TIME = 10000;
   const HIT_WINDOW = 500;
-  const BONUS_POINTS = 10;
+  const BASE_POINTS = 10;
   const MAX_LIVES = 3;
   const MISS_HEALTH_LOSS = 1;
 
@@ -37,6 +38,7 @@
   let nextBeatTime = 0;
   let beatStartTime = 0;
   let combo = 0;
+  let multiplier = 1;
   let maxCombo = 0;
   let muted = false;
   let lives = MAX_LIVES;
@@ -50,19 +52,10 @@
   let lastInputTime = 0;
 
   let localHighScore = 0;
-  try {
-    const saved = localStorage.getItem('robot_rhythm_highscore');
-    if (saved !== null) {
-      localHighScore = parseInt(saved, 10) || 0;
-    }
-  } catch (e) {}
 
   function setLocalHighScore(val) {
     if (val > localHighScore) {
       localHighScore = val;
-      try {
-        localStorage.setItem('robot_rhythm_highscore', localHighScore.toString());
-      } catch (e) {}
     }
     highScoreEl.textContent = `High Score: ${localHighScore}`;
   }
@@ -116,6 +109,13 @@
     comboGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
   }
 
+  function updateMultiplierDisplay() {
+    multiplier = 1 + Math.floor(combo / 3);
+    if (multiplierDisplay) {
+      multiplierDisplay.textContent = `Multiplier: ${multiplier}x`;
+    }
+  }
+
   function resetRobot() {
     robot.style.left = '0px';
     distance = 0;
@@ -124,6 +124,7 @@
     maxCombo = 0;
     lives = MAX_LIVES;
     score = 0;
+    updateMultiplierDisplay();
     updateComboBadge();
     updateLives();
     beatCounter.textContent = 'Beat: 0';
@@ -160,7 +161,7 @@
   function showBonusPopup(p) {
     const b = document.createElement('div');
     b.className = 'bonusPopup';
-    b.textContent = `+${p} pts`;
+    b.textContent = `+${p} pts (${multiplier}x)`;
     gameArea.appendChild(b);
     setTimeout(() => b.remove(), 1000);
   }
@@ -175,9 +176,10 @@
   function registerHit() {
     combo++;
     if (combo > maxCombo) maxCombo = combo;
+    updateMultiplierDisplay();
     updateComboBadge();
     showComboPopup(combo);
-    const earned = BONUS_POINTS * combo;
+    const earned = BASE_POINTS * multiplier;
     score += earned;
     scoreDisplay.textContent = `Score: ${score}`;
     showBonusPopup(earned);
@@ -196,6 +198,7 @@
 
   function registerMiss() {
     combo = 0;
+    updateMultiplierDisplay();
     updateComboBadge();
     lives -= MISS_HEALTH_LOSS;
     updateLives();
