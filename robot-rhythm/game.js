@@ -11,6 +11,7 @@
   const topList = document.getElementById('topList');
   const beatCounter = document.getElementById('beatCounter');
   const comboCountDisplay = document.getElementById('comboCountDisplay');
+  const missCounterDisplay = document.getElementById('missCounterDisplay');
   const multiplierDisplay = document.getElementById('multiplierDisplay');
   const scoreDisplay = document.getElementById('scoreDisplay');
   const highScoreEl = document.getElementById('highScore');
@@ -36,6 +37,7 @@
   let speed = 200;
   let distance = 0;
   let beatCount = 0;
+  let missCount = 0;
   let nextBeatTime = 0;
   let beatStartTime = 0;
   let combo = 0;
@@ -121,6 +123,7 @@
     robot.style.left = '0px';
     distance = 0;
     beatCount = 0;
+    missCount = 0;
     combo = 0;
     maxCombo = 0;
     lives = MAX_LIVES;
@@ -129,6 +132,9 @@
     updateComboBadge();
     updateLives();
     beatCounter.textContent = 'Beat: 0';
+    if (missCounterDisplay) {
+      missCounterDisplay.textContent = 'Misses: 0';
+    }
     scoreDisplay.textContent = 'Score: 0';
     arrowPrompt.style.opacity = '0';
     progressFill.style.width = '0%';
@@ -202,6 +208,10 @@
 
   function registerMiss() {
     combo = 0;
+    missCount++;
+    if (missCounterDisplay) {
+      missCounterDisplay.textContent = `Misses: ${missCount}`;
+    }
     updateMultiplierDisplay();
     updateComboBadge();
     lives -= MISS_HEALTH_LOSS;
@@ -319,7 +329,7 @@
     pauseBtn.style.display = 'none';
     const finalScore = score;
     setLocalHighScore(finalScore);
-    infoText.textContent = `Game Over! Score: ${finalScore} – Best Combo: ${maxCombo}`;
+    infoText.textContent = `Game Over! Score: ${finalScore} – Misses: ${missCount} – Best Combo: ${maxCombo}`;
     document.body.style.background = '#4a0d0d';
     setTimeout(() => { document.body.style.background = '#222222'; }, 1000);
 
