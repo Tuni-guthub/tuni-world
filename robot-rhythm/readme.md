@@ -3,6 +3,7 @@
 A fun rhythm web game where a little robot dances to the beat! Plays directly in your browser on phone or computer.
 
 ## Changes
+- Added a miss counter display to track missed beats during gameplay.
 - Added a combo count display to track hit streaks during gameplay.
 - Added a song title header element at the top of the game screen (🎵 Track: Robo-Boogie Bounce).
 - Added a basic score multiplier text display element to show the active score multiplier during gameplay (e.g. Multiplier: 1x, 2x, 3x).
@@ -17,6 +18,7 @@ A fun rhythm web game where a little robot dances to the beat! Plays directly in
 
 ## Features
 - Dynamic combo count display tracking active hit streaks.
+- Miss counter display tracking missed beats.
 - Song title header displayed at the top of the screen.
 - Dynamic score multiplier display that increases with combo streaks.
 - Sound effect mute toggle button to easily turn sound effects on or off.
