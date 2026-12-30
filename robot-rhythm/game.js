@@ -10,6 +10,7 @@
   const scoreBoard = document.getElementById('scoreBoard');
   const topList = document.getElementById('topList');
   const beatCounter = document.getElementById('beatCounter');
+  const comboCountDisplay = document.getElementById('comboCountDisplay');
   const multiplierDisplay = document.getElementById('multiplierDisplay');
   const scoreDisplay = document.getElementById('scoreDisplay');
   const highScoreEl = document.getElementById('highScore');
@@ -170,6 +171,9 @@
     comboBadge.textContent = `Combo x${Math.max(1, combo)}`;
     if (floatingCombo) {
       floatingCombo.textContent = `🔥 Streak: ${combo}`;
+    }
+    if (comboCountDisplay) {
+      comboCountDisplay.textContent = `Combo: ${combo}`;
     }
   }
 
