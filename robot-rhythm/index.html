@@ -54,12 +54,22 @@
     margin: 0.2rem 0;
     flex-wrap: wrap;
     gap: 4px 8px;
+    align-items: center;
   }
   #statsBar span { white-space: nowrap; }
   #timeRemainingDisplay { color: #00e5ff; font-weight: bold; }
   #comboCountDisplay { color: #ff5722; font-weight: bold; }
   #missCounterDisplay { color: #ff5252; font-weight: bold; }
   #multiplierDisplay { color: #ffeb3b; font-weight: bold; }
+  #scoreDisplay { color: #fff; font-weight: bold; }
+  #highScoreDisplay {
+    color: #ffd700;
+    font-weight: bold;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid #ffd700;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
   #progressBar { width: 100%; max-width: 380px; height: 8px; background: #444; border-radius: 4px; margin: 0.3rem 0; overflow: hidden; }
   #progressFill { height: 100%; background: #00e5ff; width: 0%; transition: width 0.2s; }
   #gameArea {
@@ -180,7 +190,7 @@
   <span id="missCounterDisplay">Misses: 0</span>
   <span id="multiplierDisplay">Multiplier: 1x</span>
   <span id="scoreDisplay">Score: 0</span>
-  <span id="highScore">High Score: 0</span>
+  <span id="highScoreDisplay">🏆 Best: <span id="highScoreVal">0</span></span>
 </div>
 
 <div id="progressBar"><div id="progressFill"></div></div>
