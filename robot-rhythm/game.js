@@ -9,6 +9,7 @@
   const infoText = document.getElementById('infoText');
   const scoreBoard = document.getElementById('scoreBoard');
   const topList = document.getElementById('topList');
+  const timeRemainingDisplay = document.getElementById('timeRemainingDisplay');
   const beatCounter = document.getElementById('beatCounter');
   const comboCountDisplay = document.getElementById('comboCountDisplay');
   const missCounterDisplay = document.getElementById('missCounterDisplay');
@@ -132,6 +133,9 @@
     updateComboBadge();
     updateLives();
     beatCounter.textContent = 'Beat: 0';
+    if (timeRemainingDisplay) {
+      timeRemainingDisplay.textContent = 'Time: 10.0s';
+    }
     if (missCounterDisplay) {
       missCounterDisplay.textContent = 'Misses: 0';
     }
@@ -252,6 +256,11 @@
     robot.style.left = nl + 'px';
     distance += Math.abs(nl - cur);
 
+    const timeRemainingMs = Math.max(0, GAME_TIME - elapsed);
+    if (timeRemainingDisplay) {
+      timeRemainingDisplay.textContent = `Time: ${(timeRemainingMs / 1000).toFixed(1)}s`;
+    }
+
     if (elapsed >= nextBeatTime) {
       beatCount++;
       beatCounter.textContent = `Beat: ${beatCount}`;
@@ -327,6 +336,9 @@
     cancelAnimationFrame(animationId);
     startBtn.disabled = false;
     pauseBtn.style.display = 'none';
+    if (timeRemainingDisplay) {
+      timeRemainingDisplay.textContent = 'Time: 0.0s';
+    }
     const finalScore = score;
     setLocalHighScore(finalScore);
     infoText.textContent = `Game Over! Score: ${finalScore} – Misses: ${missCount} – Best Combo: ${maxCombo}`;
