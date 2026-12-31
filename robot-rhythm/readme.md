@@ -3,6 +3,7 @@
 A fun rhythm web game where a little robot dances to the beat! Plays directly in your browser on phone or computer.
 
 ## Changes
+- Added a high score display to track the best score across games with real-time updates and leaderboard integration.
 - Added a song progress time remaining indicator text display showing the remaining track time during gameplay.
 - Added a miss counter display to track missed beats during gameplay.
 - Added a combo count display to track hit streaks during gameplay.
@@ -18,6 +19,7 @@ A fun rhythm web game where a little robot dances to the beat! Plays directly in
 - Re-organized top layout so title, hearts, combo badge, and scores each have dedicated space without overlapping on 360px phone screens.
 
 ## Features
+- Prominent High Score display tracking the all-time best score across sessions.
 - Dynamic combo count display tracking active hit streaks.
 - Miss counter display tracking missed beats.
 - Real-time time remaining indicator text display during songs.
