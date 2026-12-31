@@ -15,7 +15,7 @@
   const missCounterDisplay = document.getElementById('missCounterDisplay');
   const multiplierDisplay = document.getElementById('multiplierDisplay');
   const scoreDisplay = document.getElementById('scoreDisplay');
-  const highScoreEl = document.getElementById('highScore');
+  const highScoreVal = document.getElementById('highScoreVal');
   const arrowPrompt = document.getElementById('arrowPrompt');
   const soundToggle = document.getElementById('soundToggle');
   const comboBadge = document.getElementById('comboBadge');
@@ -57,14 +57,16 @@
 
   let localHighScore = 0;
 
-  function setLocalHighScore(val) {
+  function updateHighScoreDisplay(val) {
     if (val > localHighScore) {
       localHighScore = val;
     }
-    highScoreEl.textContent = `High Score: ${localHighScore}`;
+    if (highScoreVal) {
+      highScoreVal.textContent = localHighScore;
+    }
   }
 
-  setLocalHighScore(localHighScore);
+  updateHighScoreDisplay(localHighScore);
 
   function initAudio() {
     if (ctx) return;
@@ -196,6 +198,11 @@
     const earned = BASE_POINTS * multiplier;
     score += earned;
     scoreDisplay.textContent = `Score: ${score}`;
+
+    if (score > localHighScore) {
+      updateHighScoreDisplay(score);
+    }
+
     showBonusPopup(earned);
     playBeep();
     flash();
@@ -340,7 +347,7 @@
       timeRemainingDisplay.textContent = 'Time: 0.0s';
     }
     const finalScore = score;
-    setLocalHighScore(finalScore);
+    updateHighScoreDisplay(finalScore);
     infoText.textContent = `Game Over! Score: ${finalScore} – Misses: ${missCount} – Best Combo: ${maxCombo}`;
     document.body.style.background = '#4a0d0d';
     setTimeout(() => { document.body.style.background = '#222222'; }, 1000);
@@ -381,7 +388,7 @@
       if (window.TuniScores && typeof window.TuniScores.submit === 'function') {
         window.TuniScores.submit(name, finalScore).then(list => {
           showTop(list);
-          updateHighScore(list);
+          updateHighScoreFromList(list);
         }).catch(() => showTop([]));
       } else {
         showTop([{ name, score: finalScore }]);
@@ -414,15 +421,16 @@
     });
   }
 
-  function updateHighScore(list) {
+  function updateHighScoreFromList(list) {
     if (!list || list.length === 0) return;
-    setLocalHighScore(list[0].score);
+    const topVal = Math.max(...list.map(item => item.score || 0));
+    updateHighScoreDisplay(topVal);
   }
 
   function fetchInitialHighScore() {
     if (window.TuniScores && typeof window.TuniScores.top === 'function') {
       window.TuniScores.top().then(list => {
-        if (list && list.length) setLocalHighScore(list[0].score);
+        if (list && list.length) updateHighScoreFromList(list);
       }).catch(() => {});
     }
   }
