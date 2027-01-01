@@ -3,6 +3,7 @@
 A fun rhythm web game where a little robot dances to the beat! Plays directly in your browser on phone or computer.
 
 ## Changes
+- Added a subtle beat pulse animation to the background notes in the play area.
 - Added a high score display to track the best score across games with real-time updates and leaderboard integration.
 - Added a song progress time remaining indicator text display showing the remaining track time during gameplay.
 - Added a miss counter display to track missed beats during gameplay.
