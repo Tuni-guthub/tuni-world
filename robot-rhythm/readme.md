@@ -3,6 +3,7 @@
 A fun rhythm web game where a little robot dances to the beat! Plays directly in your browser on phone or computer.
 
 ## Changes
+- Added floating accuracy text ("PERFECT!!", "GREAT!", "GOOD!") with an animated floating effect when hitting a note.
 - Added a subtle beat pulse animation to the background notes in the play area.
 - Added a high score display to track the best score across games with real-time updates and leaderboard integration.
 - Added a song progress time remaining indicator text display showing the remaining track time during gameplay.
@@ -22,6 +23,7 @@ A fun rhythm web game where a little robot dances to the beat! Plays directly in
 ## Features
 - Prominent High Score display tracking the all-time best score across sessions.
 - Dynamic combo count display tracking active hit streaks.
+- Floating accuracy rating feedback (PERFECT!!, GREAT!, GOOD!) when hitting beats.
 - Miss counter display tracking missed beats.
 - Real-time time remaining indicator text display during songs.
 - Song title header displayed at the top of the screen.
