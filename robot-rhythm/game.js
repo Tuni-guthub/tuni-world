@@ -171,6 +171,23 @@
     setTimeout(() => p.remove(), 800);
   }
 
+  function showAccuracyPopup(deltaMs) {
+    let text = 'GOOD! 👌';
+    let cls = 'acc-good';
+    if (deltaMs <= 150) {
+      text = 'PERFECT!! 🌟';
+      cls = 'acc-perfect';
+    } else if (deltaMs <= 320) {
+      text = 'GREAT! 👍';
+      cls = 'acc-great';
+    }
+    const p = document.createElement('div');
+    p.className = `accuracyPopup ${cls}`;
+    p.textContent = text;
+    gameArea.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+
   function showBonusPopup(p) {
     const b = document.createElement('div');
     b.className = 'bonusPopup';
@@ -189,12 +206,15 @@
     }
   }
 
-  function registerHit() {
+  function registerHit(deltaMs) {
     combo++;
     if (combo > maxCombo) maxCombo = combo;
     updateMultiplierDisplay();
     updateComboBadge();
     showComboPopup(combo);
+    if (typeof deltaMs === 'number') {
+      showAccuracyPopup(deltaMs);
+    }
     const earned = BASE_POINTS * multiplier;
     score += earned;
     scoreDisplay.textContent = `Score: ${score}`;
@@ -456,8 +476,9 @@
 
     if (paused) return;
 
-    if (now - beatStartTime <= HIT_WINDOW) {
-      registerHit();
+    const deltaMs = now - beatStartTime;
+    if (deltaMs <= HIT_WINDOW) {
+      registerHit(deltaMs);
     } else {
       registerMiss();
     }
