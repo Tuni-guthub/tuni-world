@@ -68,6 +68,12 @@ h1 {
     font-size: 1.8rem;
 }
 
+.snowflake-header {
+    font-size: 1.5rem;
+    vertical-align: middle;
+    margin-left: 0.3rem;
+}
+
 h2 {
     color: #2e7d32;
 }
@@ -91,7 +97,7 @@ ul {
     list-style-type: "⚙️ ";
     padding-left: 20px;
     margin-top: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 10x;
 }
 
 li {
