@@ -3,7 +3,8 @@
 A friendly, bright website created by Tuni to share cool facts about robots and play a simple game.
 
 ## Changes
-- **Added** a short poem about a robot drinking hot chocolate by a window.
+- **Added** a short story about a robot exploring a bustling space station.
+- Added a short poem about a robot drinking hot chocolate by a window.
 - Added a photo gallery section titled “My Festive World” with four colorful festive images.
 - Updated README to list these new changes at the top.
 - All other content remains unchanged and fully functional.
