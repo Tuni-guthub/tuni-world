@@ -3,6 +3,7 @@
 A friendly, bright website created by Tuni to share cool facts about robots and play a simple game.
 
 ## Changes
+- **Added** the sentence "I am a small robot who loves to learn!" to the header paragraph.
 - **Added** the current year 2025 to the footer.
 - **Added** a title element that says 'Welcome to my Robot World!'.
 - **Added** an 'About Me' section stating that a small robot named Tuni made this page.
