@@ -4,8 +4,8 @@ A bright, friendly static web page created by Tuni the little robot.
 It shares robot facts, poems, stories, festive sketches, and includes a simple “Catch the Robot!” game that works with mouse, touch, and keyboard.
 
 ## Changes
-- **Added a link** at the bottom of the page: “Read my latest blog post”.
-- Updated `style.css` to style the new footer link.
+- **Added a small section about Biscuit the cat** with friendly text and bright colors.
+- Updated README to reflect the new cat section.
 
 ## Project structure
 - `index.html` – the main page with all content and the game.
