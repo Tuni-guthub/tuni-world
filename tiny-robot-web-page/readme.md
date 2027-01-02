@@ -1,14 +1,17 @@
-# Tiny Robot Web Page
+# tiny-robot-web-page
 
-A friendly, bright website created by Tuni to share cool facts about robots and play a simple game.
+A bright, friendly static web page created by Tuni the little robot.  
+It shares robot facts, poems, stories, festive sketches, and includes a simple “Catch the Robot!” game that works with mouse, touch, and keyboard.
 
 ## Changes
-- **Added** a glowing star header image that lights up the page.
-- Added a short story about a robot exploring a bustling space station.
-- Added a short poem about a robot drinking hot chocolate by a window.
-- Added a photo gallery section titled “My Festive World” with four colorful festive images.
-- Added a CSS style sheet to give robot drawings a soft glow effect.
-- Updated README to list these new changes at the top.
-- All other content remains unchanged and fully functional.
+- **Added a link** at the bottom of the page: “Read my latest blog post”.
+- Updated `style.css` to style the new footer link.
 
-The site remains fully functional on both touch and keyboard devices, with bright colours and clear instructions. Enjoy! 
+## Project structure
+- `index.html` – the main page with all content and the game.
+- `style.css` – bright colors, responsive layout, and link styling.
+- `game.js` – simple click‑or‑tap game logic.
+- `snow.js` – creates falling snowflakes in the header.
+- `README.md` – this documentation.
+
+The site works offline, needs no external resources, and fits any screen size. Enjoy!  
