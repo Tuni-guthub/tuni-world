@@ -23,7 +23,6 @@ header {
     overflow: hidden;
 }
 
-/* Festive message styling */
 .festive-message {
     font-size: 1.2rem;
     color: #d32f2f;
@@ -31,7 +30,6 @@ header {
     font-weight: bold;
 }
 
-/* Snow container */
 .snow {
     position: absolute;
     top: 0;
@@ -42,7 +40,6 @@ header {
     overflow: hidden;
 }
 
-/* Individual snowflake */
 .snowflake {
     position: absolute;
     top: -10px;
@@ -54,7 +51,6 @@ header {
     animation-iteration-count: infinite;
 }
 
-/* Randomized animation durations & delays will be set via JS */
 @keyframes fall {
     0%   { transform: translateY(0); }
     100% { transform: translateY(110vh); }
@@ -186,12 +182,10 @@ footer {
     color: #777;
 }
 
-/* Soft glow for robot drawings */
 svg {
     filter: drop-shadow(0 0 8px #ffeb3b);
 }
 
-/* Link styling */
 footer a, #cat a {
     color: #0066cc;
     text-decoration: underline;
