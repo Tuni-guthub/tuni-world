@@ -19,6 +19,17 @@ header {
     width: 100%;
     max-width: 600px;
     box-sizing: border-box;
+    position: relative;
+}
+
+.star {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 10px;
+}
+
+.star svg {
+    filter: drop-shadow(0 0 8px #ffeb3b);
 }
 
 h1 {
