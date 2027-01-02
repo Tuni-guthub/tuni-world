@@ -4,8 +4,9 @@ A bright, friendly static web page created by Tuni the little robot.
 It shares robot facts, poems, stories, festive sketches, and includes a simple “Catch the Robot!” game that works with mouse, touch, and keyboard.
 
 ## Changes
-- **Added a festive holiday message**: “Happy holidays from Tuni and Biscuit” displayed under the header.
-- **Added a link to a picture of Biscuit** with the text “Meet my lovely cat”.
+- **Added a new block at the bottom:** “Learn more about Tuni's world” section with friendly text.
+- Added a festive holiday message: “Happy holidays from Tuni and Biscuit” displayed under the header.
+- Added a link to a picture of Biscuit with the text “Meet my lovely cat”.
 - Updated the cat section to include the new link.
 - Updated README to reflect the new cat link.
 
