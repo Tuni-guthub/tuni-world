@@ -184,7 +184,7 @@ svg {
 }
 
 /* Link styling */
-footer a {
+footer a, #cat a {
     color: #0066cc;
     text-decoration: underline;
 }
