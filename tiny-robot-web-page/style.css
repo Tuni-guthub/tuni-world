@@ -49,10 +49,12 @@ ul {
     text-align: left;
     list-style-type: "⚙️ ";
     padding-left: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 li {
-    margin-bottom: 10x;
+    margin-bottom: 10px;
     font-size: 1.1rem;
 }
 
