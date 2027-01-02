@@ -20,7 +20,7 @@ header {
     max-width: 600px;
     box-sizing: border-box;
     position: relative;
-    overflow: hidden;               /* keep snow inside */
+    overflow: hidden;
 }
 
 /* Snow container */
@@ -30,7 +30,7 @@ header {
     left: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;           /* clicks pass through */
+    pointer-events: none;
     overflow: hidden;
 }
 
@@ -97,7 +97,7 @@ ul {
     list-style-type: "⚙️ ";
     padding-left: 20px;
     margin-top: 10px;
-    margin-bottom: 10x;
+    margin-bottom: 10px;
 }
 
 li {
@@ -129,7 +129,7 @@ li {
 
 #score-board {
     position: absolute;
-    top: 10px;
+    top: 10x;
     left: 10px;
     font-weight: bold;
     font-size: 1.2rem;
