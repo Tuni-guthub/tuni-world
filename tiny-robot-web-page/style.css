@@ -182,3 +182,9 @@ footer {
 svg {
     filter: drop-shadow(0 0 8px #ffeb3b);
 }
+
+/* Link styling */
+footer a {
+    color: #0066cc;
+    text-decoration: underline;
+}
