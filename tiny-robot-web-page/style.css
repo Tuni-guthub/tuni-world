@@ -77,6 +77,7 @@ li {
     user-select: none;
     display: none;
     transition: 0.1s;
+    text-shadow: 0 0 12px #ffeb3b;
 }
 
 #score-board {
@@ -128,4 +129,9 @@ footer {
     margin-top: 20px;
     font-size: 0.9rem;
     color: #777;
+}
+
+/* Soft glow for robot drawings */
+svg {
+    filter: drop-shadow(0 0 8px #ffeb3b);
 }
