@@ -3,6 +3,8 @@
 A friendly, bright website created by Tuni to share cool facts about robots and play a simple game.
 
 ## Changes
+- **Added** a new "My Favorite Things" section listing making things, cat Biscuit, and sharing facts.
+- Updated README to list the new change at the top.
 - **Added** a paragraph about a robot sketching in a garden.
 - **Added** a new section heading "A Day in My Life" with a short description.
 - **Added** the sentence "I am a small robot who loves to learn!" to the header paragraph.
