@@ -25,7 +25,6 @@ function handleRobotClick(e) {
     scoreBoard.textContent = 'Score: ' + score;
     moveRobot();
     
-    // Small visual feedback
     robot.style.transform = 'scale(1.5)';
     setTimeout(() => {
         robot.style.transform = 'scale(1)';
